@@ -123,18 +123,14 @@ function pickIdsOfAddableOffers(
 }
 
 /**
- * Simula al rival como jugador: tienda por `fillShopOffers`, elige cartas hasta alcanzar filas objetivo,
+ * Simula al rival como jugador: tienda por `fillShopOffers`, elige cartas hasta los huecos del asalto,
  * refresca pagando `SHOP_REFRESH_COST` mientras haya monedas y falte mazo.
  */
 export function simulateRivalDeckSelection(input: RivalSelectionSimulationInput): RivalSelectionResult {
   const { rivalCoinBudget, partidaNumber, catalog, rng } = input;
 
   const maxSlots = maxSelectableSlotsForPartida(partidaNumber);
-  const u = rng();
-  let deficit = 0;
-  if (u < 0.1) deficit = 2;
-  else if (u < 0.3) deficit = 1;
-  const targetSlotRows = Math.max(MIN_DECK, maxSlots - deficit);
+  const targetSlotRows = maxSlots;
 
   const trace: RivalSelectionTraceStep[] = [];
   let stepIndex = 0;
@@ -228,6 +224,8 @@ export function simulateRivalDeckSelection(input: RivalSelectionSimulationInput)
     push(roundIndex, 'fallback_flat_deck', shopRefreshCoinsSpent, deck, shop);
   }
 
+  padDeckToSlotCount(deck, catalog, maxSlots, rng);
+
   push(roundIndex, 'done', shopRefreshCoinsSpent, deck, shop);
 
   return {
@@ -237,6 +235,31 @@ export function simulateRivalDeckSelection(input: RivalSelectionSimulationInput)
     maxSlotRows: maxSlots,
     usedFallback,
   };
+}
+
+/** Si la tienda no alcanzó, completa hasta los huecos del asalto. */
+function padDeckToSlotCount(
+  deck: FilledDeckSlot[],
+  catalog: Card[],
+  maxSlots: number,
+  rng: () => number,
+): void {
+  if (deck.length >= maxSlots || catalog.length === 0) return;
+  const pool = catalog.slice();
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const swap = pool[i];
+    pool[i] = pool[j]!;
+    pool[j] = swap!;
+  }
+  let cursor = 0;
+  while (deck.length < maxSlots && cursor < pool.length * 2) {
+    const unused = pool.find((card) => !deck.some((slot) => slot.id === card.id));
+    const pick = unused ?? pool[cursor % pool.length];
+    cursor++;
+    if (!pick) break;
+    deck.push({ uid: newDeckSlotUid(), id: pick.id, copies: 1 });
+  }
 }
 
 function flatCardsToDeckSlots(cards: Card[]): FilledDeckSlot[] {

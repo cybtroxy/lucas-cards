@@ -1,4 +1,5 @@
 import { CARDS } from '../data/cards.catalog';
+import { maxSelectableSlotsForPartida } from './game-rules';
 import {
   sampleRivalBalanceReport,
   simulateRivalDeckSelection,
@@ -24,8 +25,8 @@ describe('rival-deck-selection', () => {
       catalog: CARDS,
       rng,
     });
-    expect(r.deckSlots.length).toBeGreaterThanOrEqual(1);
-    expect(r.deckSlots.length).toBeLessThanOrEqual(r.maxSlotRows);
+    expect(r.deckSlots.length).toBe(r.maxSlotRows);
+    expect(r.maxSlotRows).toBe(maxSelectableSlotsForPartida(1));
     expect(summarizeRivalDeckSlots(r.deckSlots)).not.toBe('—');
     expect(r.trace.length).toBeGreaterThanOrEqual(10);
     expect(r.trace[0].kind).toBe('start');
@@ -44,6 +45,8 @@ describe('rival-deck-selection', () => {
         10,
         `partida ${row.partidaNumber} debería tener traza detallada`,
       );
+      const slots = row.deckSummary.split(', ').filter((part) => part && part !== '—');
+      expect(slots.length).toBe(maxSelectableSlotsForPartida(row.partidaNumber));
     }
   });
 });

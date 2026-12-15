@@ -27,6 +27,8 @@ export interface GameState {
   playerDeck: BattleCard[];
   rivalDeck: BattleCard[];
   battleIdx: { p: number; r: number };
+  /** Fila que se enfrenta en este turno. 0 es la de arriba. */
+  fightRow: number;
   round: number;
   speed: number;
   auto: boolean;
@@ -83,6 +85,11 @@ export interface BattleUiPhase {
   rivalAttacking: boolean;
   playerTakingHit: boolean;
   rivalTakingHit: boolean;
+  /** Quién golpea y quién recibe en este turno. Null si ese bando no participa. */
+  playerStrikeUid: string | null;
+  rivalStrikeUid: string | null;
+  playerHitUid: string | null;
+  rivalHitUid: string | null;
   playerDamagePopup: { dmg: number; label: TypeEffLabel } | null;
   rivalDamagePopup: { dmg: number; label: TypeEffLabel } | null;
   /** Curación del jugador / rival en el asalto (robo vida, habilidad heal), mismo instante que el golpe. */

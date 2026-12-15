@@ -1,269 +1,154 @@
-<section
-  id="screen-battle"
-  class="screen active"
-  [style.--combat-card-scale]="zoomScale()"
->
+<section id="screen-battle" class="screen battle-screen">
   <div class="bg-landscape"></div>
 
-  <header class="battle-topbar">
-    <div class="player-badge left">
-      <div class="avatar">🧑</div>
-      <div class="info">
-        <div class="name">Jugador Uno</div>
-        <div class="trophy">🏆 <span id="player-trophy">{{ game().playerTrophy }}</span></div>
-      </div>
+  <div class="battle-column">
+    <h1 class="assault-plaque">
+      {{ i18n.tUi('battleAssault') }} {{ game().round }}
+    </h1>
+
+    <div class="battle-stage" #battleStage>
+      <section class="lane lane--player" [attr.aria-label]="i18n.tUi('battleMyCards')">
+        <div class="lane-track">
+          @for (slot of playerLane(); track slot.card.uid) {
+            <div class="lane-slot">
+              <app-card
+                class="lane-card"
+                [card]="slot.card"
+                side="player"
+                extraClass="roster"
+                [stackStars]="slot.card.stackStars ?? 0"
+                [statPopoverEnabled]="false"
+                [showHpBar]="false"
+                [hpFraction]="true"
+                [isActive]="slot.active"
+                [isDead]="isDead(slot.card)"
+                [isAttacking]="slot.active && game().battleUi.playerAttacking"
+                [isTakingHit]="slot.active && game().battleUi.playerTakingHit"
+                [damagePopup]="slot.active && game().battleUi.playerTakingHit ? game().battleUi.playerDamagePopup : null"
+                [healPopup]="slot.active && game().battleUi.playerTakingHit ? game().battleUi.playerHealPopup : null"
+              />
+            </div>
+          }
+          @for (blank of laneEmpties().player; track blank) {
+            <div class="lane-empty" aria-hidden="true"></div>
+          }
+        </div>
+      </section>
+
+      <div class="duel-vs" aria-hidden="true">VS</div>
+
+      <section class="lane lane--rival" [attr.aria-label]="i18n.tUi('battleRivalCards')">
+        <div class="lane-track">
+          @for (slot of rivalLane(); track slot.card.uid) {
+            <div class="lane-slot">
+              <app-card
+                class="lane-card"
+                [card]="slot.card"
+                side="rival"
+                extraClass="roster"
+                [stackStars]="slot.card.stackStars ?? 0"
+                [statPopoverEnabled]="false"
+                [showHpBar]="false"
+                [hpFraction]="true"
+                [isActive]="slot.active"
+                [isDead]="isDead(slot.card)"
+                [isAttacking]="slot.active && game().battleUi.rivalAttacking"
+                [isTakingHit]="slot.active && game().battleUi.rivalTakingHit"
+                [damagePopup]="slot.active && game().battleUi.rivalTakingHit ? game().battleUi.rivalDamagePopup : null"
+                [healPopup]="slot.active && game().battleUi.rivalTakingHit ? game().battleUi.rivalHealPopup : null"
+              />
+            </div>
+          }
+          @for (blank of laneEmpties().rival; track blank) {
+            <div class="lane-empty" aria-hidden="true"></div>
+          }
+        </div>
+      </section>
     </div>
 
-    <div class="round-pill">
-      <div class="ronda-label">ASALTO <span id="round-num">{{ game().round }}</span></div>
-      <div class="ronda-progress">
-        Carta <span id="round-current">{{ game().battleIdx.p + 1 }}</span> /
-        <span id="round-total">{{ game().playerDeck.length }}</span> del mazo
-      </div>
-    </div>
+    <footer class="battle-bar">
+      <app-audio-settings-fab layout="battleDock" />
+      <button
+        type="button"
+        class="icon-btn"
+        [attr.aria-pressed]="game().paused"
+        [attr.aria-label]="game().paused ? i18n.tUi('battlePlay') : i18n.tUi('battlePause')"
+        (click)="togglePause()"
+      >
+        @if (game().paused) {
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M8 5.5v13l11-6.5-11-6.5z" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path fill="currentColor" d="M7 5h3.2v14H7V5zm6.8 0H17v14h-3.2V5z" />
+          </svg>
+        }
+      </button>
+      <button type="button" class="resolve-btn" (click)="endTurnQuick()">
+        {{ i18n.tUi('battleResolveRest') }}
+      </button>
+      <button
+        type="button"
+        class="icon-btn"
+        [class.icon-btn--on]="menuOpen()"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="i18n.tUi('battleMenuAria')"
+        (click)="toggleMenu()"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M5 7h14M5 12h14M5 17h14" />
+        </svg>
+      </button>
+    </footer>
+  </div>
 
-    <div class="player-badge right">
-      <div class="info">
-        <div class="name">Rival</div>
-        <div class="trophy">
-          🏆 <span id="rival-trophy">{{ game().rivalTrophy }}</span>
-          @if (rivalDifficultyLabel(); as diff) {
-            <span class="rival-difficulty-hint"> ({{ diff }})</span>
+  @if (menuOpen()) {
+    <div class="battle-menu-backdrop" (click)="closeMenu()"></div>
+    <div class="battle-menu" role="dialog" [attr.aria-label]="i18n.tUi('battleMenuAria')">
+      <div class="battle-menu__head">
+        <span>{{ i18n.tUi('battleMenuAria') }}</span>
+        <button type="button" class="battle-menu__close" (click)="closeMenu()" [attr.aria-label]="i18n.tUi('selectGlossaryClose')">
+          ×
+        </button>
+      </div>
+
+      <div class="battle-menu__block">
+        <span class="battle-menu__label">{{ i18n.tUi('battleSpeed') }}</span>
+        <div class="battle-menu__choices">
+          @for (speed of [1, 2, 3, 5]; track speed) {
+            <button
+              type="button"
+              class="battle-menu__choice"
+              [class.is-on]="!game().auto && game().speed === speed"
+              (click)="setSpeed(speed)"
+            >
+              ×{{ speed }}
+            </button>
           }
         </div>
       </div>
-      <div class="avatar">🥷</div>
-    </div>
-  </header>
 
-  <main class="arena">
-    <div id="player-side" class="side player-side">
-      <div class="side-scale">
-        @for (c of playerDeckRevVisible(); track c.uid) {
-          <app-card
-            [card]="c"
-            side="player"
-            [showHpBar]="true"
-            [stackStars]="c.stackStars ?? 0"
-            [statPopoverBase]="{ hp: c.catalogHp ?? c.hp, atk: c.catalogAtk ?? c.atk }"
-            [isActive]="isPlayerCardActive(c)"
-            [isDead]="isDead(c)"
-            [isVanishing]="isVanishing('player', c)"
-            [isAttacking]="game().battleUi.playerAttacking && isPlayerCardActive(c)"
-            [isTakingHit]="game().battleUi.playerTakingHit && isPlayerCardActive(c)"
-            [damagePopup]="
-              game().battleUi.playerTakingHit && isPlayerCardActive(c) ? game().battleUi.playerDamagePopup : null
-            "
-            [healPopup]="
-              game().battleUi.playerTakingHit && isPlayerCardActive(c) ? game().battleUi.playerHealPopup : null
-            "
-          />
-        }
-      </div>
-    </div>
-    <div class="vs-badge">VS</div>
-    <div id="rival-side" class="side rival-side">
-      <div class="side-scale">
-        @for (c of rivalDeckVisible(); track c.uid) {
-          <app-card
-            [card]="c"
-            side="rival"
-            [showHpBar]="true"
-            [stackStars]="c.stackStars ?? 0"
-            [statPopoverBase]="{ hp: c.catalogHp ?? c.hp, atk: c.catalogAtk ?? c.atk }"
-            [isActive]="isRivalCardActive(c)"
-            [isDead]="isDead(c)"
-            [isVanishing]="isVanishing('rival', c)"
-            [isAttacking]="game().battleUi.rivalAttacking && isRivalCardActive(c)"
-            [isTakingHit]="game().battleUi.rivalTakingHit && isRivalCardActive(c)"
-            [damagePopup]="
-              game().battleUi.rivalTakingHit && isRivalCardActive(c) ? game().battleUi.rivalDamagePopup : null
-            "
-            [healPopup]="
-              game().battleUi.rivalTakingHit && isRivalCardActive(c) ? game().battleUi.rivalHealPopup : null
-            "
-          />
-        }
-      </div>
-    </div>
-  </main>
-
-  <div
-    id="combat-log-backdrop"
-    class="combat-log-backdrop"
-    [class.hidden]="game().combatLogView !== 'modal'"
-    [attr.aria-hidden]="game().combatLogView !== 'modal'"
-    (click)="onBackdropClick()"
-  ></div>
-  <div class="battle-side-dock">
-    <div
-      id="combat-event-panel"
-      class="combat-event-panel"
-      [class.is-float]="game().combatLogView === 'float'"
-      [class.is-min]="game().combatLogView === 'min'"
-      [class.is-modal]="game().combatLogView === 'modal'"
-      [attr.data-ce-mode]="game().combatLogView"
-      role="region"
-      [attr.aria-label]="combatEventTitle()"
-    >
-      @if (game().combatLogView === 'min') {
-        <button
-          type="button"
-          class="combat-log-min-chip"
-          id="btn-combat-log-expand"
-          (click)="setCombatLogMode('float')"
-          [attr.title]="combatEventTitle()"
-          [attr.aria-label]="combatEventTitle()"
-        >
-          <span class="combat-log-min-chip__ico" aria-hidden="true">📋</span>
-        </button>
-      } @else {
-        <div class="combat-event-header">
-          <span class="combat-event-title" id="combat-event-title">{{ combatEventTitle() }}</span>
-          <div class="combat-event-btns">
+      <div class="battle-menu__block">
+        <span class="battle-menu__label">{{ i18n.tUi('battleZoom') }}</span>
+        <div class="battle-menu__choices">
+          @for (zoom of [1, 2, 3]; track zoom) {
             <button
               type="button"
-              class="ce-mode-btn"
-              title="Minimizar"
-              [attr.aria-pressed]="game().combatLogView === 'min'"
-              (click)="setCombatLogMode('min')"
+              class="battle-menu__choice"
+              [class.is-on]="game().combatCardZoom === zoom"
+              (click)="setZoom(zoom)"
             >
-              ─
+              {{ zoom }}
             </button>
-            <button
-              type="button"
-              class="ce-mode-btn"
-              title="Ventana flotante"
-              [attr.aria-pressed]="game().combatLogView === 'float'"
-              (click)="setCombatLogMode('float')"
-            >
-              ▢
-            </button>
-            <button
-              type="button"
-              class="ce-mode-btn"
-              title="Pantalla completa"
-              [attr.aria-pressed]="game().combatLogView === 'modal'"
-              (click)="setCombatLogMode('modal')"
-            >
-              ⛶
-            </button>
-          </div>
+          }
         </div>
-        <div class="combat-event-body">
-          <div id="combat-event-log" class="combat-event-log" tabindex="0" [innerHTML]="combatLogSafe()"></div>
-        </div>
-      }
-    </div>
-    <app-audio-settings-fab layout="battleDock" />
-  </div>
-
-  <div class="battle-log" id="battle-log">
-    <span class="log-text" [innerHTML]="lastLogSafe()"></span>
-  </div>
-
-  <footer class="battle-controls">
-    <div class="battle-controls-center">
-      <div class="speed-controls">
-        <button
-          type="button"
-          class="speed-btn"
-          [class.active]="game().paused"
-          data-speed="pause"
-          title="Pausar"
-          (click)="togglePause()"
-        >
-          ⏸
-        </button>
-        <button
-          type="button"
-          class="speed-btn"
-          [class.active]="!game().auto && game().speed === 1"
-          data-speed="1"
-          title="Velocidad normal (×1)"
-          (click)="setSpeed(1)"
-        >
-          <span class="speed-btn-mob" aria-hidden="true">▶</span>
-          <span class="speed-btn-desk">x1</span>
-        </button>
-        <button
-          type="button"
-          class="speed-btn"
-          [class.active]="!game().auto && game().speed === 2"
-          data-speed="2"
-          (click)="setSpeed(2)"
-        >
-          x2
-        </button>
-        <button
-          type="button"
-          class="speed-btn"
-          [class.active]="!game().auto && game().speed === 3"
-          data-speed="3"
-          title="Velocidad rápida (×3)"
-          (click)="setSpeed(3)"
-        >
-          <span class="speed-btn-mob" aria-hidden="true">⏩</span>
-          <span class="speed-btn-desk">x3</span>
-        </button>
-        <button
-          type="button"
-          class="speed-btn"
-          [class.active]="!game().auto && game().speed === 5"
-          data-speed="5"
-          title="Velocidad muy rápida (×5)"
-          (click)="setSpeed(5)"
-        >
-          <span class="speed-btn-desk">x5</span>
-          <span class="speed-btn-mob" aria-hidden="true">⏭</span>
-        </button>
-        <button
-          type="button"
-          class="speed-btn auto"
-          [class.active]="game().auto"
-          data-speed="auto"
-          (click)="toggleAuto()"
-        >
-          AUTO
-        </button>
       </div>
-      <div class="combat-zoom-controls" role="group" aria-label="Zoom en combate">
-        <span class="zoom-label">Zoom</span>
-        <button
-          type="button"
-          class="zoom-level-btn"
-          data-zoom="1"
-          [class.active]="game().combatCardZoom === 1"
-          [attr.aria-pressed]="game().combatCardZoom === 1"
-          (click)="setZoom(1)"
-        >
-          1
-        </button>
-        <button
-          type="button"
-          class="zoom-level-btn"
-          data-zoom="2"
-          [class.active]="game().combatCardZoom === 2"
-          [attr.aria-pressed]="game().combatCardZoom === 2"
-          (click)="setZoom(2)"
-        >
-          2
-        </button>
-        <button
-          type="button"
-          class="zoom-level-btn"
-          data-zoom="3"
-          [class.active]="game().combatCardZoom === 3"
-          [attr.aria-pressed]="game().combatCardZoom === 3"
-          (click)="setZoom(3)"
-        >
-          3
-        </button>
+
+      <div class="battle-menu__block battle-menu__block--log">
+        <span class="battle-menu__label">{{ combatEventTitle() }}</span>
+        <div class="battle-menu__log" tabindex="0" [innerHTML]="combatLogSafe()"></div>
       </div>
     </div>
-
-    <button type="button" class="btn-primary end-turn" id="btn-end-battle" (click)="endTurnQuick()">
-      FIN DEL TURNO
-    </button>
-  </footer>
+  }
 </section>

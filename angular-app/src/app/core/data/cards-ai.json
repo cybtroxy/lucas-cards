@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "c1_01",
+    "name": {
+      "es": "Nilo",
+      "en": "Nilo"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Niño del bosque que cuida las hojas. Ataca y resiste parejo.",
+      "en": "A forest kid who looks after the leaves. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young forest boy with leaf-green hair, freckles, and a tunic of layered leaves, leaning in with the bright green leaf raised in a guard, focused eyes. A sunlit forest behind him. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_02",
+    "name": {
+      "es": "Luma",
+      "en": "Luma"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Delfín bebé que sale de una ola. Ataca y resiste parejo.",
+      "en": "A baby dolphin popping out of a wave. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young dolphin bursting toward the viewer out of a blue wave, mouth open and eyes locked forward, water spraying. Open sea behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_03",
+    "name": {
+      "es": "Pipo",
+      "en": "Pipo"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Alienito redondo de las estrellas. Es muy resistente.",
+      "en": "A round little alien from the stars. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A round purple alien with two antennae and a short star-speckled cape, planted wide with arms crossed in a guard and a firm stare. A night sky behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_04",
+    "name": {
+      "es": "Vera",
+      "en": "Vera"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Niña que atrapa el viento. Ataca y resiste parejo.",
+      "en": "A girl who catches the wind. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young girl with windblown sky-blue hair and a long white scarf, one fist drawn back and the other reaching into the wind, alert face. Bright clouds behind her. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_05",
+    "name": {
+      "es": "Brasa",
+      "en": "Brasa"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Zorrito hecho de fuego. Ataca y resiste parejo.",
+      "en": "A little fox made of fire. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A fox whose fur burns like orange flame, crouched to spring, ears back and teeth just showing. Warm rocks and sparks behind it. No jewels and no extra magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_06",
+    "name": {
+      "es": "Roco",
+      "en": "Roco"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Piedrita con cara que vive en la montaña. Es muy resistente.",
+      "en": "A little rock with a face who lives on the mountain. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A round rock creature with a moss cap, stone arms lifted like a shield, feet planted and a steady glare. A mountain path behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_07",
+    "name": {
+      "es": "Teo",
+      "en": "Teo"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Aprendiz con un casco de plata. Ataca y resiste parejo.",
+      "en": "An apprentice in a silver helmet. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young apprentice in a fitted silver helmet, hammer raised beside his shoulder, ready to strike, focused eyes. One rivet on the helmet glows gold. A warm workshop behind him. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_08",
+    "name": {
+      "es": "Mimi",
+      "en": "Mimi"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Conejita rosa con un corazón brillante. Ataca y resiste parejo.",
+      "en": "A pink bunny with a glowing heart. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A pink rabbit in a ready crouch, ears swept back and one paw forward, a heart on its chest glowing soft pink. Blossoms behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_09",
+    "name": {
+      "es": "Chispa",
+      "en": "Chispa"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Bolita de rayo con cola en zigzag. Es muy resistente.",
+      "en": "A little lightning ball with a zigzag tail. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A round yellow lightning creature braced low, zigzag tail curled like a shield, one bright spark on its forehead and a stubborn glare. Storm clouds behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_10",
+    "name": {
+      "es": "Sol",
+      "en": "Sol"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Niña con corona de sol. Ataca y resiste parejo.",
+      "en": "A girl with a sun crown. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young girl with golden hair and a simple sun crown, lantern thrust forward, determined face. A warm golden sky behind her. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_11",
+    "name": {
+      "es": "Hoja",
+      "en": "Hoja"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Ciervito con hojas en los cuernos. Ataca rápido.",
+      "en": "A little deer with leaves on its antlers. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A young deer charging, head lowered and leaf-bud antlers aimed forward, fierce eyes. A green forest behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_12",
+    "name": {
+      "es": "Gota",
+      "en": "Gota"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Gotita de agua con cara. Es muy resistente.",
+      "en": "A water drop with a face. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A water-drop creature with arms crossed over its blue body, braced on a wave, firm face. The sea behind it. No jewels and no extra magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_13",
+    "name": {
+      "es": "Nova",
+      "en": "Nova"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Niña exploradora del espacio. Ataca y resiste parejo.",
+      "en": "A girl exploring space. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young explorer in a purple space jacket and a clear round helmet, leaning in with one hand raised and sparking, alert eyes. Stars and one planet behind her. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_14",
+    "name": {
+      "es": "Nube",
+      "en": "Nube"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Búho blanco de las nubes. Ataca y resiste parejo.",
+      "en": "A white owl from the clouds. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A white owl with wings half spread and talons forward, cloud-soft feathers and intense eyes. Blue sky and clouds behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_15",
+    "name": {
+      "es": "Llamita",
+      "en": "Llamita"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Llamita con brazos y una sonrisa. Es muy resistente.",
+      "en": "A little flame with arms and a smile. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A flame creature with arms held wide in a guard, planted among campfire stones, a hard stare. Warm orange light. No jewels and no extra glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_16",
+    "name": {
+      "es": "Terra",
+      "en": "Terra"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Niña de la montaña con una piedra. Ataca y resiste parejo.",
+      "en": "A mountain girl with a stone. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young mountain girl with brown braided hair and a clay-bead necklace, the smooth brown stone cocked back to throw, focused face. Grassy hills behind her. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_17",
+    "name": {
+      "es": "Tuerca",
+      "en": "Tuerca"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Escarabajo de plata con una mancha de oro. Ataca y resiste parejo.",
+      "en": "A silver beetle with a gold spot. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A silver beetle lunging, claws reaching and mandibles open, one round gold spot glowing on its shell. A workshop behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_18",
+    "name": {
+      "es": "Cora",
+      "en": "Cora"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Corazón con alitas. Es muy resistente.",
+      "en": "A heart with little wings. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A pink heart-shaped creature with wings spread as a shield and one soft glowing heart held at its chest, a firm look. A flower meadow behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_19",
+    "name": {
+      "es": "Rayo",
+      "en": "Rayo"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Niño al que le saltan chispas. Ataca y resiste parejo.",
+      "en": "A boy with sparks jumping off him. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young boy with spiky yellow hair and a yellow jacket, leaning in with exactly two arms: one arm stretched forward, a spark jumping from that single index finger, the other hand a fist at his hip. Narrowed eyes. Gray clouds behind him. Two arms only, two hands only. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c1_20",
+    "name": {
+      "es": "Candil",
+      "en": "Candil"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Luciérnaga dorada con halo. Ataca rápido.",
+      "en": "A golden firefly with a halo. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A little golden firefly diving forward, exactly two wings swept back and six small legs, a clear glowing halo and fierce eyes. A warm sunrise sky behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_01",
+    "name": {
+      "es": "Roble",
+      "en": "Roble"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Joven guardabosques con arco. Ataca y resiste parejo.",
+      "en": "A young ranger with a bow. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young ranger with a green cloak and leaves in his hair, wooden bow drawn and arrow aimed, focused eyes. A forest path behind him. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_02",
+    "name": {
+      "es": "Marina",
+      "en": "Marina"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Tortuga de mar de caparazón azul. Ataca rápido.",
+      "en": "A sea turtle with a blue shell. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A sea turtle charging through a wave, one flipper striking forward, bright blue patterned shell and fierce eyes. Clear ocean behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_03",
+    "name": {
+      "es": "Astro",
+      "en": "Astro"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Pulpo morado de las estrellas. Es muy resistente.",
+      "en": "A purple octopus from the stars. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A purple octopus with star-shaped spots, arms curled into a guard, firm eyes. A dark sky with stars behind it. No jewels and no extra glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_04",
+    "name": {
+      "es": "Viento",
+      "en": "Viento"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Niña con capa de cometa. Ataca y resiste parejo.",
+      "en": "A girl with a kite cape. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young girl with windblown hair, sky goggles on her forehead and a kite-shaped white cape, fists raised and an alert face. Bright blue sky behind her. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_05",
+    "name": {
+      "es": "Bram",
+      "en": "Bram"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Cachorro de león con melena de fuego. Ataca rápido.",
+      "en": "A lion cub with a mane of fire. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A lion cub pouncing, a mane of orange flames and a snarl. Warm embers behind it. No jewels and no extra glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_06",
+    "name": {
+      "es": "Mineral",
+      "en": "Mineral"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Topo con garras de cristal. Es muy resistente.",
+      "en": "A mole with crystal claws. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A mole creature braced in a dirt tunnel, gemstone claws raised in a guard, a determined face. No jewels on its body and no magic aura. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_07",
+    "name": {
+      "es": "Plata",
+      "en": "Plata"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Aprendiz de caballero de plata. Ataca y resiste parejo.",
+      "en": "A silver knight apprentice. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A teen in simple silver armor, visor up, round shield raised and ready, focused eyes. One rivet on the chest glows gold. A bright courtyard behind him. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_08",
+    "name": {
+      "es": "Paz",
+      "en": "Paz"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Paloma con una pluma que brilla. Ataca rápido.",
+      "en": "A dove with one glowing feather. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A white dove diving, wings swept back, one chest feather glowing pink, fierce eyes. A pale flower sky behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_09",
+    "name": {
+      "es": "Volt",
+      "en": "Volt"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Rana rayada de rayos. Es muy resistente.",
+      "en": "A frog striped with lightning. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A yellow frog with lightning stripes, crouched and braced, one bright spark glowing on its back, a stubborn glare. Storm clouds behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_10",
+    "name": {
+      "es": "Lucio",
+      "en": "Lucio"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Niño farolero con corona de sol. Ataca y resiste parejo.",
+      "en": "A lantern boy with a sun crown. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A boy with a clear golden sun circlet, lantern thrust forward, focused face. A bright sky behind him. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_11",
+    "name": {
+      "es": "Musgo",
+      "en": "Musgo"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Oso con musgo y una flor. Ataca rápido.",
+      "en": "A bear with moss and a flower. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A young bear swiping forward, moss on its shoulders and one flower behind an ear, mouth open in a roar. A green forest behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_12",
+    "name": {
+      "es": "Perla",
+      "en": "Perla"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Caballito de mar con brazos. Es muy resistente.",
+      "en": "A seahorse with arms. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A seahorse creature braced in the water, blue fins flared like a shield, a pearl on its head and a firm face. Soft underwater light. No extra magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_13",
+    "name": {
+      "es": "Orión",
+      "en": "Orión"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Piloto con diadema de antenas. Ataca y resiste parejo.",
+      "en": "A pilot with an antenna headband. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A kid pilot in a purple jacket and an antenna headband, leaning in with a folded star map snapped up like a guard, alert eyes. A spaceship window of stars behind him. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_14",
+    "name": {
+      "es": "Cielo",
+      "en": "Cielo"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Águila joven de plumas claras. Ataca rápido.",
+      "en": "A young eagle with pale feathers. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A young eagle stooping, white and sky-blue feathers, talons thrust forward, fierce eyes. Open sky behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_15",
+    "name": {
+      "es": "Ascua",
+      "en": "Ascua"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Dragón bebé regordete. Es muy resistente.",
+      "en": "A chubby baby dragon. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A young dragon planted in a cave, orange scales, wings folded as a guard, a small puff of smoke and a firm stare. No jewels and no magic aura. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_16",
+    "name": {
+      "es": "Pico",
+      "en": "Pico"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Escalador con una piedra brillante. Ataca y resiste parejo.",
+      "en": "A climber with a glowing stone. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A kid climber in a backpack and a clay-brown jacket, a warm amber pebble cocked back to throw, focused face. Mountains behind him. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_17",
+    "name": {
+      "es": "Tenaza",
+      "en": "Tenaza"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Cangrejo de plata con una pinza de oro. Ataca rápido.",
+      "en": "A silver crab with a gold claw. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A silver crab striking with one large claw that glows gold, the other claw raised, fierce eyes. Wet rocks and a lantern behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_18",
+    "name": {
+      "es": "Pétalo",
+      "en": "Pétalo"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Hada hecha de pétalos. Es muy resistente.",
+      "en": "A fairy made of petals. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A fairy made of pink petals, wings spread as a shield, one glowing heart held at her chest, a firm look. Soft blossoms behind her. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_19",
+    "name": {
+      "es": "Lina",
+      "en": "Lina"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Corredora con una raya de rayo en el pelo. Ataca y resiste parejo.",
+      "en": "A runner with a lightning streak in her hair. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A girl with a lightning streak in her hair and yellow sneakers, leaning into a sprint, sparks trailing one shoulder, focused eyes. A stormy field behind her. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c2_20",
+    "name": {
+      "es": "Aura",
+      "en": "Aura"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Polluelo de fénix con halo. Ataca rápido.",
+      "en": "A phoenix chick with a halo. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A golden phoenix chick launching forward, wings swept back, a clear glowing halo and fierce eyes. A sunrise sky behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_01",
+    "name": {
+      "es": "Selva",
+      "en": "Selva"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Arquera que protege los árboles. Ataca y resiste parejo.",
+      "en": "An archer who protects the trees. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A woman hero with a leaf hood and green eyes, wooden bow drawn and an arrow aimed, focused face. A forest behind her. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_02",
+    "name": {
+      "es": "Ola",
+      "en": "Ola"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Orca que sale del mar. Ataca rápido.",
+      "en": "An orca rising from the sea. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "An orca lunging from blue water, mouth open and one bright eye locked forward. Ocean spray behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_03",
+    "name": {
+      "es": "Zor",
+      "en": "Zor"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Guardián alien de tres ojos. Es muy resistente.",
+      "en": "A three-eyed alien guardian. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A tall purple alien with three eyes, braced, holding one glowing star across the chest like a shield, a firm stare. A nebula sky behind it. The star is the only glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_04",
+    "name": {
+      "es": "Brisa",
+      "en": "Brisa"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Héroe con capa de plumas. Ataca y resiste parejo.",
+      "en": "A hero with a feather cloak. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young man with a white feathered cloak, whipping a visible whirlwind forward with one hand, focused eyes. Blue sky behind him. No jewels and no extra glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_05",
+    "name": {
+      "es": "Candela",
+      "en": "Candela"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Salamandra roja de manchas de fuego. Ataca rápido.",
+      "en": "A red salamander with fire spots. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A red salamander striking, flame-shaped spots flaring, mouth open and bright eyes. Warm coals behind it. No jewels and no magic aura. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_06",
+    "name": {
+      "es": "Monte",
+      "en": "Monte"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Golem de piedra amable. Es muy resistente.",
+      "en": "A kind stone golem. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A tall boulder person planted on a hill, root-like arms crossed in a guard, one flower in a chest crack, a steady glare. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_07",
+    "name": {
+      "es": "Mina",
+      "en": "Mina"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Ingeniera con una llave que brilla. Ataca y resiste parejo.",
+      "en": "An engineer with a glowing wrench. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A woman hero with goggles on her forehead and copper-and-silver armor, wrench raised to strike, focused eyes. One gear on her chest glows gold. A forge behind her. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_08",
+    "name": {
+      "es": "Lila",
+      "en": "Lila"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Mariposa rosa con una marca de corazón. Ataca rápido.",
+      "en": "A pink butterfly with a heart mark. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A hero butterfly diving, four wings swept back, two antennae, a heart mark glowing pink on one upper wing, fierce eyes. A flower garden behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_09",
+    "name": {
+      "es": "Trueno",
+      "en": "Trueno"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Espíritu de rayo con cara de niño. Es muy resistente.",
+      "en": "A lightning spirit with a child's face. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A being of yellow lightning braced wide, arms held as a guard, a childlike face with a hard stare and one bright core glowing in its chest. Storm clouds behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_10",
+    "name": {
+      "es": "Helia",
+      "en": "Helia"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Guardiana con corona de sol. Ataca y resiste parejo.",
+      "en": "A guardian with a sun crown. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A woman hero with a clear golden sun crown, a round shield of warm light raised, focused eyes. A bright sky behind her. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_11",
+    "name": {
+      "es": "Helecho",
+      "en": "Helecho"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Lobo tranquilo del bosque. Ataca rápido.",
+      "en": "A calm forest wolf. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A wolf lunging, green eyes and leaves caught in its fur, teeth showing. A mossy forest behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_12",
+    "name": {
+      "es": "Coral",
+      "en": "Coral"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Sirena con un collar de perla. Es muy resistente.",
+      "en": "A mermaid with a pearl necklace. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A mermaid from the waist up, blue hair, braced against a wave, one white pearl held up like a ward, a firm face. The sea behind her. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_13",
+    "name": {
+      "es": "Lyra",
+      "en": "Lyra"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Científica con un frasco de estrella. Ataca y resiste parejo.",
+      "en": "A scientist with a jar of starlight. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A woman in a purple coat with an antenna hair clip, thrusting forward a glass jar that holds one tiny star, focused eyes. A night sky behind her. No jewels and no extra glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_14",
+    "name": {
+      "es": "Ráfaga",
+      "en": "Ráfaga"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Halcón de alas abiertas. Ataca rápido.",
+      "en": "A hawk with open wings. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A hawk diving, cloud-gray wings swept back, talons first, fierce eyes. Open sky behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_15",
+    "name": {
+      "es": "Cometa",
+      "en": "Cometa"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Caballo con crin de fuego. Es muy resistente.",
+      "en": "A horse with a mane of fire. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A horse with a mane and tail of orange flame, head lowered and hooves planted in a guard, a firm stare. A warm canyon behind it. No jewels and no extra glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_16",
+    "name": {
+      "es": "Arcilla",
+      "en": "Arcilla"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Alfarera que da forma a una piedra. Ataca y resiste parejo.",
+      "en": "A potter shaping a stone. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A woman with clay-dusted hands, one glowing amber stone cocked back to strike, focused face. An earthy cave behind her. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_17",
+    "name": {
+      "es": "Yunque",
+      "en": "Yunque"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Carnero con cuernos de plata. Ataca rápido.",
+      "en": "A ram with silver horns. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A sturdy ram charging, silver horns lowered, one gold gem glowing on its forehead, fierce eyes. A mountain forge behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_18",
+    "name": {
+      "es": "Dulce",
+      "en": "Dulce"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Unicornio rosa con el cuerno brillante. Es muy resistente.",
+      "en": "A pink unicorn with a glowing horn. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A pink unicorn braced, heart-shaped horn lowered in a guard and glowing soft pink, a firm stare. A blossom field behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_19",
+    "name": {
+      "es": "Nico",
+      "en": "Nico"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Campeón con capa de rayos. Ataca y resiste parejo.",
+      "en": "A champion with a lightning cape. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A young man with a yellow lightning cape and sparking hair, a short rod pointed forward and crackling, focused eyes. Storm light behind him. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c3_20",
+    "name": {
+      "es": "Lumen",
+      "en": "Lumen"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Lince dorado con halo. Ataca rápido.",
+      "en": "A golden lynx with a halo. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A golden lynx leaping, tufted ears, no mane, four legs, mouth open in a snarl, a clear halo and fierce eyes. A bright sky behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_01",
+    "name": {
+      "es": "Yara",
+      "en": "Yara"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Capitana de los bosques con lanza de madera. Ataca y resiste parejo.",
+      "en": "A forest captain with a wooden spear. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A champion woman in a cloak of leaves, wooden spear thrust forward, focused eyes. A tall forest behind her. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_02",
+    "name": {
+      "es": "Manta",
+      "en": "Manta"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Mantarraya campeona. Ataca rápido.",
+      "en": "A champion manta ray. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A champion manta ray surging at the viewer, two wide fins swept forward, mouth open, one eye locked ahead, bright blue markings. Not a whale. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_03",
+    "name": {
+      "es": "Nebula",
+      "en": "Nebula"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Dragón morado pintado de estrellas. Es muy resistente.",
+      "en": "A purple dragon painted with stars. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A purple dragon, head and shoulders, constellation spots on its scales, head lowered in a guard, a firm stare. A starry sky behind it. No jewels and no extra glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_04",
+    "name": {
+      "es": "Airela",
+      "en": "Airela"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Capitana del cielo con abrigo de nubes. Ataca y resiste parejo.",
+      "en": "A sky captain in a cloud coat. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A champion woman in a cloud-white coat, hair streaming upward, both fists raised into the wind, an alert face. A bright cloudy sky behind her. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_05",
+    "name": {
+      "es": "Fiera",
+      "en": "Fiera"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Tigre de rayas de fuego. Ataca rápido.",
+      "en": "A tiger with fire stripes. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A tiger pouncing, flame-shaped stripes flaring, claws out and teeth showing. Warm light behind it. No jewels and no extra glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_06",
+    "name": {
+      "es": "Armo",
+      "en": "Armo"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Armadillo de piedra. Es muy resistente.",
+      "en": "A stone armadillo. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A champion armadillo braced, banded stone shell held like a shield, four clawed feet planted, a steady glare. Not a turtle. Soft daylight. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_07",
+    "name": {
+      "es": "Hierro",
+      "en": "Hierro"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Caballero de acero con un engrane brillante. Ataca y resiste parejo.",
+      "en": "A steel knight with a glowing gear. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A champion knight in silver armor, visor up, hammer raised to strike, focused eyes. One gear on his chest glows gold. A bright hall behind him. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_08",
+    "name": {
+      "es": "Lirio",
+      "en": "Lirio"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Cisne con un corazón brillante. Ataca rápido.",
+      "en": "A swan with a glowing heart. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A white swan striking forward, wings beating, neck extended, one heart mark glowing on its chest, fierce eyes. A lake behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_09",
+    "name": {
+      "es": "Voltio",
+      "en": "Voltio"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Dragón azul con un cuerno de rayo. Es muy resistente.",
+      "en": "A blue dragon with a lightning horn. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A blue dragon, head and shoulders, braced with its lightning horn lowered in a guard and glowing yellow, a firm stare. Storm clouds behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_10",
+    "name": {
+      "es": "Aurio",
+      "en": "Aurio"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Rey amable con corona de sol. Ataca y resiste parejo.",
+      "en": "A kind king with a sun crown. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A king with a clear golden sun crown and a golden cloak, one hand thrusting a blaze of light forward, focused eyes. A warm bright sky behind him. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_11",
+    "name": {
+      "es": "Liana",
+      "en": "Liana"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Pantera cubierta de enredaderas. Ataca rápido.",
+      "en": "A panther covered in vines. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A black panther leaping, green vines in its fur, claws out and fierce eyes. A jungle behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_12",
+    "name": {
+      "es": "Inko",
+      "en": "Inko"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Calamar gigante de ojos grandes. Es muy resistente.",
+      "en": "A giant squid with big eyes. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A giant squid in deep water, blue tentacles crossed into a shield, huge eyes fixed and firm. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_13",
+    "name": {
+      "es": "Vega",
+      "en": "Vega"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Embajadora de piel lavanda. Ataca y resiste parejo.",
+      "en": "An ambassador with lavender skin. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A champion woman with lavender skin, a crystal flower thrust forward, alert eyes. A purple night sky behind her. No crown and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_14",
+    "name": {
+      "es": "Siroco",
+      "en": "Siroco"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Ardilla voladora del viento. Ataca rápido.",
+      "en": "A wind flying squirrel. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A champion flying squirrel leaping, short rounded ears, skin flaps stretched, four legs, claws out, fierce eyes. Not a rabbit. A bright sky behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_15",
+    "name": {
+      "es": "Grifo",
+      "en": "Grifo"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Grifo de fuego, águila y león. Es muy resistente.",
+      "en": "A fire griffin, eagle and lion. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A fire griffin braced, eagle head and lion shoulders, orange feathers and a flame mane, wings folded as a guard, a firm stare. A warm canyon behind it. No jewels and no extra glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_16",
+    "name": {
+      "es": "Darío",
+      "en": "Darío"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Guardián de la cueva con un farol. Ataca y resiste parejo.",
+      "en": "A cave guardian with a lantern. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A broad man with a stone shoulder guard and a dusted beard, a crystal lantern swung forward, focused eyes. The lantern glows warm amber. A cave mouth behind him. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_17",
+    "name": {
+      "es": "Colmillo",
+      "en": "Colmillo"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Jabalí de colmillos de metal. Ataca rápido.",
+      "en": "A boar with metal tusks. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A champion steel boar charging, four legs, head lowered, metal bristles, tusks aimed forward, one tusk glowing gold, fierce eyes. Not a bird. A forge behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_18",
+    "name": {
+      "es": "Azahar",
+      "en": "Azahar"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Ave hecha de flores rosadas. Es muy resistente.",
+      "en": "A bird made of pink flowers. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A bird made of pink blossoms, wings spread as a shield, a heart-shaped tail glowing softly, a firm stare. A garden behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_19",
+    "name": {
+      "es": "Kira",
+      "en": "Kira"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Maga que sostiene una bola de rayo. Ataca y resiste parejo.",
+      "en": "A mage holding a ball of lightning. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A champion woman with electric-blue braids and a yellow coat, one bright lightning ball cocked back to throw, focused eyes. Storm light behind her. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c4_20",
+    "name": {
+      "es": "Pavo",
+      "en": "Pavo"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Pavo real dorado con halo. Ataca rápido.",
+      "en": "A golden peacock with a halo. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A golden peacock striking, tail flared like sun rays, a clear glowing halo and fierce eyes. A bright sky behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_01",
+    "name": {
+      "es": "Sabio",
+      "en": "Sabio"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Abuelo del bosque con barba de hojas. Ataca y resiste parejo.",
+      "en": "A forest grandfather with a beard of leaves. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A legendary grandfather with a beard of green leaves, wooden staff raised to strike, focused eyes. An ancient forest behind him. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_02",
+    "name": {
+      "es": "Océano",
+      "en": "Océano"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Ballena gigante de ojo brillante. Ataca rápido.",
+      "en": "A giant whale with a bright eye. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A gigantic blue whale lunging, jaws open, one huge eye full of light. Deep ocean behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_03",
+    "name": {
+      "es": "Cosmos",
+      "en": "Cosmos"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Titán alien que sostiene un planeta. Es muy resistente.",
+      "en": "An alien titan holding a planet. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A huge alien with galaxy-colored eyes and a constellation cape, braced, holding a small planet across the chest like a shield, a firm stare. Starry space behind it. No crown and no extra glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_04",
+    "name": {
+      "es": "Nimbo",
+      "en": "Nimbo"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Señora cuyo pelo son nubes. Ataca y resiste parejo.",
+      "en": "A woman whose hair is clouds. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A legendary woman whose long white hair is made of clouds, a feather cloak snapping, both hands shaping a gust ready to throw, focused eyes. Open sky behind her. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_05",
+    "name": {
+      "es": "Toro",
+      "en": "Toro"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Toro con melena de lava. Ataca rápido.",
+      "en": "A bull with a mane of lava. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A bull charging, horns lowered, a mane of flowing lava, fierce eyes. A volcano glow behind it. No jewels and no extra aura. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_06",
+    "name": {
+      "es": "Titán",
+      "en": "Titán"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Gigante hecho de montaña. Es muy resistente.",
+      "en": "A giant made of mountain. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A giant whose body is cliffs, arms crossed in a guard, a firm face in the rock and one pine on a shoulder. Mountains behind him. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_07",
+    "name": {
+      "es": "Oro",
+      "en": "Oro"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Reina de armadura con un engrane brillante. Ataca y resiste parejo.",
+      "en": "An armored queen with a glowing gear. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A legendary queen in silver armor leaning into a strike, one fist forward, a gear circlet glowing gold. A bright metal hall behind her. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_08",
+    "name": {
+      "es": "Flamí",
+      "en": "Flamí"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Flamenco rosa con un corazón brillante. Ataca rápido.",
+      "en": "A pink flamingo with a glowing heart. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A tall pink flamingo striking with its beak, wings swept back, one heart mark glowing on its chest, fierce eyes. A lake behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_09",
+    "name": {
+      "es": "Tormenta",
+      "en": "Tormenta"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Ave del trueno de alas de rayo. Es muy resistente.",
+      "en": "A thunderbird with lightning wings. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A great thunderbird braced, blue and gold wings cupped as a shield and edged in lightning, one bright eye and a firm stare. Storm clouds behind it. The eye is the glowing mark. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_10",
+    "name": {
+      "es": "Solari",
+      "en": "Solari"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Emperador con corona y halo de sol. Ataca y resiste parejo.",
+      "en": "An emperor with a sun crown and halo. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A legendary emperor in golden armor with a clear sun crown and a round halo, one hand thrusting sunlight forward, focused eyes. A radiant sky behind him. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_11",
+    "name": {
+      "es": "Cedro",
+      "en": "Cedro"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Elefante gigante cubierto de musgo. Ataca rápido.",
+      "en": "A giant elephant covered in moss. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A legendary elephant charging, four legs, one trunk curled to strike, two tusks forward, moss on its back, mouth open. Not a bear. An ancient forest behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_12",
+    "name": {
+      "es": "Nereo",
+      "en": "Nereo"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Serpiente de mar de ojos de perla. Es muy resistente.",
+      "en": "A sea serpent with pearl eyes. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A sea serpent coiled in a guard, head and neck, pearl-colored eyes firm, blue scales. Deep water behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_13",
+    "name": {
+      "es": "Estela",
+      "en": "Estela"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Viajera con pecas de estrella. Ataca y resiste parejo.",
+      "en": "A traveler with star freckles. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A legendary woman with star-shaped freckles and a night-sky cloak, a small glowing planet cocked back to throw, focused eyes. Space behind her. No crown. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_14",
+    "name": {
+      "es": "Eco",
+      "en": "Eco"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Murciélago legendario del cielo. Ataca rápido.",
+      "en": "A legendary bat of the sky. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A legendary bat diving, two leathery wings swept back, two small legs, ears forward, fangs showing, fierce eyes. Not a bird and not a horse. A huge open sky behind it. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_15",
+    "name": {
+      "es": "Magma",
+      "en": "Magma"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Cocodrilo de lava. Es muy resistente.",
+      "en": "A lava crocodile. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A legendary crocodile of cracked lava braced, four short legs planted, jaws shut in a guard, a firm stare. No wings and no feathers. A warm volcano glow behind it. No jewels and no halo. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_16",
+    "name": {
+      "es": "Sierra",
+      "en": "Sierra"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Mujer cuyo pelo es una cordillera. Ataca y resiste parejo.",
+      "en": "A woman whose hair is a mountain range. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A legendary woman with clay-brown skin whose hair is a mountain range with tiny trees, one stone fist raised, focused eyes. Warm daylight behind her. No jewels and no magic glow. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_17",
+    "name": {
+      "es": "Rino",
+      "en": "Rino"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Rinoceronte de metal con un cuerno de oro. Ataca rápido.",
+      "en": "A metal rhino with a gold horn. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A rhinoceros charging in silver armor plates, gold horn lowered and glowing, fierce eyes. A bright forge hall behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_18",
+    "name": {
+      "es": "Flor",
+      "en": "Flor"
+    },
+    "kind": {
+      "es": "criatura",
+      "en": "creature"
+    },
+    "trait": {
+      "es": "Ángel de flores con un corazón brillante. Es muy resistente.",
+      "en": "A flower angel with a glowing heart. Very tough."
+    },
+    "ai-notes": {
+      "prompt": "A winged figure made of pink blossoms, flower wings crossed as a shield, one glowing heart at the chest, a firm look. A soft garden sky behind her. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_19",
+    "name": {
+      "es": "Ray",
+      "en": "Ray"
+    },
+    "kind": {
+      "es": "persona",
+      "en": "person"
+    },
+    "trait": {
+      "es": "Héroe con un rayo brillante en el pecho. Ataca y resiste parejo.",
+      "en": "A hero with a glowing lightning bolt on his chest. Attacks and defends evenly."
+    },
+    "ai-notes": {
+      "prompt": "A legendary champion in yellow armor leaning in, one fist forward, a zigzag lightning mark glowing on the chest and a cape of sparks, focused eyes. A storm sky behind him. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  },
+  {
+    "id": "c5_20",
+    "name": {
+      "es": "Koi",
+      "en": "Koi"
+    },
+    "kind": {
+      "es": "animal",
+      "en": "animal"
+    },
+    "trait": {
+      "es": "Carpa dorada con halo. Ataca rápido.",
+      "en": "A golden koi with a halo. Attacks fast."
+    },
+    "ai-notes": {
+      "prompt": "A legendary golden koi charging upward, fins swept back, no legs and no antlers, a clear glowing halo and fierce eyes. A sunrise sky behind it. Landscape 4:3 epic high-fantasy trading-card painting, realistic proportions, rich detail on armor, fur, scales, and cloth, cinematic sunset and torch light, one subject centered and large, waist-up. No text, letters, watermark, card frame, or border."
+    }
+  }
+]

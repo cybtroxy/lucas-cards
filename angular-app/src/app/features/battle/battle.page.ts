@@ -1,16 +1,30 @@
-import { afterNextRender, Component, computed, DestroyRef, inject } from '@angular/core';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import {
+  afterNextRender,
+  Component,
+  computed,
+  DestroyRef,
+  ElementRef,
+  HostListener,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
 import { AudioSettingsFabComponent } from '../../shared/components/audio-settings-fab/audio-settings-fab.component';
 import { CardComponent } from '../../shared/components/card/card.component';
-import { COMBAT_ZOOM_SCALE } from '../../core/engine/game-rules';
 import { combatLogEntriesToHtml } from '../../core/engine/combat-log.format';
 import { GameStateService } from '../../core/services/game-state.service';
 import { I18nService } from '../../core/services/i18n.service';
 import { SoundService } from '../../core/services/sound.service';
 import type { BattleCard } from '../../core/models/battle-card.model';
 
-/** Same breakpoint as `lucas-cards.scss` (viewports under 900px). */
-const MOBILE_BATTLE_ZOOM_MQ = '(max-width: 899px)';
+interface LaneSlot {
+  card: BattleCard;
+  /** La de arriba, la que pelea. */
+  front: boolean;
+  /** Recibe golpes y ataques de este asalto. */
+  active: boolean;
+}
 
 @Component({
   selector: 'app-battle-page',
@@ -27,44 +41,19 @@ export class BattlePageComponent {
   private readonly destroyRef = inject(DestroyRef);
 
   readonly game = this.gs.game;
+  readonly menuOpen = signal(false);
+  private readonly stageRef = viewChild<ElementRef<HTMLElement>>('battleStage');
 
-  /** Etiqueta de dificultad del rival en esta partida (tienda simulada); null si no hay dato. */
-  readonly rivalDifficultyLabel = computed(() => {
-    const t = this.game().rivalDifficultyThisPartida;
-    if (t == null) return null;
-    switch (t) {
-      case 'easy':
-        return this.i18n.tUi('rivalDifficultyEasy');
-      case 'normal':
-        return this.i18n.tUi('rivalDifficultyNormal');
-      case 'hard':
-        return this.i18n.tUi('rivalDifficultyHard');
-      default:
-        return null;
-    }
-  });
-
-  /** Mazos en arena: sin cartas ya retiradas tras animación de K.O. */
-  readonly playerDeckRevVisible = computed(() => {
-    const g = this.gs.game();
-    const removed = new Set(g.battleUi.removedFromArenaUids);
-    return [...g.playerDeck].filter((c) => !removed.has(c.uid)).reverse();
-  });
-
-  readonly rivalDeckVisible = computed(() => {
-    const g = this.gs.game();
-    const removed = new Set(g.battleUi.removedFromArenaUids);
-    return g.rivalDeck.filter((c) => !removed.has(c.uid));
-  });
-
-  readonly activePlayer = computed(() => {
-    const g = this.gs.game();
-    return g.playerDeck[g.battleIdx.p] ?? null;
-  });
-
-  readonly activeRival = computed(() => {
-    const g = this.gs.game();
-    return g.rivalDeck[g.battleIdx.r] ?? null;
+  readonly rivalLane = computed(() => this.sideLane('rival'));
+  readonly playerLane = computed(() => this.sideLane('player'));
+  /** Huecos solo en el bando que tiene menos cartas, para igualar al otro. */
+  readonly laneEmpties = computed(() => {
+    const missingPlayer = Math.max(0, this.rivalLane().length - this.playerLane().length);
+    const missingRival = Math.max(0, this.playerLane().length - this.rivalLane().length);
+    return {
+      player: Array.from({ length: missingPlayer }, (_, i) => i),
+      rival: Array.from({ length: missingRival }, (_, i) => i),
+    };
   });
 
   readonly combatLogSafe = computed(() => {
@@ -72,67 +61,41 @@ export class BattlePageComponent {
     return this.sanitizer.bypassSecurityTrustHtml(html);
   });
 
-  readonly lastLogSafe = computed((): SafeHtml => {
-    const log = this.gs.game().log;
-    const line = log[log.length - 1] || 'Preparen las cartas…';
-    return this.sanitizer.bypassSecurityTrustHtml(line);
-  });
-
-  readonly zoomScale = computed(() => COMBAT_ZOOM_SCALE[this.gs.game().combatCardZoom]);
-
-  readonly combatEventTitle = computed(() => (this.i18n.isEn() ? 'Battle log' : 'Registro de combate'));
+  readonly combatEventTitle = computed(() => this.i18n.tUi('battleLog'));
 
   constructor() {
     this.sound.startBattleAmbient();
+    this.gs.ensureBattleLoop();
     this.destroyRef.onDestroy(() => this.sound.stopAmbientMusic());
-
-    const gs = this.gs;
     afterNextRender(() => {
-      if (typeof matchMedia === 'undefined') return;
-      const mq = matchMedia(MOBILE_BATTLE_ZOOM_MQ);
-      const applyMobileZoom = (isMobile: boolean) => {
-        if (isMobile) {
-          gs.setCombatZoom(1, false);
-          const g = gs.game();
-          if (g.auto) gs.toggleAuto();
-          else if (g.speed === 2 || g.speed === 5) gs.setSpeed(1, false);
-        }
-      };
-      applyMobileZoom(mq.matches);
-      const onChange = (e: MediaQueryListEvent) => applyMobileZoom(e.matches);
-      mq.addEventListener('change', onChange);
-      this.destroyRef.onDestroy(() => mq.removeEventListener('change', onChange));
+      const stage = this.stageRef()?.nativeElement;
+      if (!stage) return;
+      const observer = new ResizeObserver(() => this.fitStage());
+      observer.observe(stage);
+      stage.querySelectorAll('.lane-track').forEach((el) => observer.observe(el));
+      this.destroyRef.onDestroy(() => observer.disconnect());
+      this.fitStage();
     });
-  }
-
-  isPlayerCardActive(c: BattleCard): boolean {
-    return c.uid === this.activePlayer()?.uid;
-  }
-
-  isRivalCardActive(c: BattleCard): boolean {
-    return c.uid === this.activeRival()?.uid;
   }
 
   isDead(c: BattleCard): boolean {
     return c.currentHp <= 0;
   }
 
-  isVanishing(side: 'player' | 'rival', c: BattleCard): boolean {
-    return this.gs.game().battleUi.fainting.some((e) => e.side === side && e.uid === c.uid);
+  /** Encoge el escenario solo si las columnas no caben entre la placa y los botones. */
+  private fitStage(): void {
+    const stage = this.stageRef()?.nativeElement;
+    if (!stage) return;
+    const tracks = Array.from(stage.querySelectorAll<HTMLElement>('.lane-track'));
+    const stack = tracks.reduce((max, el) => Math.max(max, el.offsetHeight), 0);
+    const content = stack + 16;
+    const available = stage.clientHeight;
+    const scale = content > 0 && available > 0 ? Math.min(1, available / content) : 1;
+    stage.style.setProperty('--stage-scale', scale.toFixed(4));
   }
 
-  setCombatLogMode(mode: 'float' | 'min' | 'modal'): void {
-    this.gs.setCombatLogView(mode);
-  }
-
-  onBackdropClick(): void {
-    if (this.gs.game().combatLogView === 'modal') {
-      this.gs.setCombatLogView('float');
-    }
-  }
-
-  setZoom(z: 1 | 2 | 3): void {
-    this.gs.setCombatZoom(z);
+  setZoom(z: number): void {
+    if (z === 1 || z === 2 || z === 3) this.gs.setCombatZoom(z);
   }
 
   setSpeed(s: number): void {
@@ -143,11 +106,43 @@ export class BattlePageComponent {
     this.gs.togglePause();
   }
 
-  toggleAuto(): void {
-    this.gs.toggleAuto();
-  }
-
   endTurnQuick(): void {
     this.gs.endBattleQuick();
+  }
+
+  toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  closeMenu(): void {
+    this.menuOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.menuOpen()) this.closeMenu();
+  }
+
+  /**
+   * Toda la columna se queda. En el turno brilla la fila de frente,
+   * o las cartas que se están golpeando si el blanco es otro.
+   */
+  private sideLane(side: 'player' | 'rival'): LaneSlot[] {
+    const g = this.gs.game();
+    const deck = side === 'player' ? g.playerDeck : g.rivalDeck;
+    const ui = g.battleUi;
+    const busy = !!(ui.playerStrikeUid || ui.rivalStrikeUid || ui.playerHitUid || ui.rivalHitUid);
+    return deck.map((card, i) => {
+      const involved =
+        card.uid === ui.playerStrikeUid ||
+        card.uid === ui.rivalStrikeUid ||
+        card.uid === ui.playerHitUid ||
+        card.uid === ui.rivalHitUid;
+      return {
+        card,
+        front: i === g.fightRow,
+        active: busy ? involved : i === g.fightRow && card.currentHp > 0,
+      };
+    });
   }
 }

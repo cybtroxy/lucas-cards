@@ -121,6 +121,99 @@ function makeRuntimeClone(card: StrikeParticipant, currentHp: number): StrikePar
   };
 }
 
+export interface RowFighter {
+  currentHp?: number;
+}
+
+/** Carta viva más cercana a `fromRow`. Si hay varias a la misma distancia, elige al azar. */
+export function nearestLivingIndex<T extends RowFighter>(
+  deck: readonly T[],
+  fromRow: number,
+  rng: () => number = Math.random,
+): number | null {
+  let best = Infinity;
+  const tied: number[] = [];
+  for (let i = 0; i < deck.length; i++) {
+    if ((deck[i].currentHp ?? 0) <= 0) continue;
+    const dist = Math.abs(i - fromRow);
+    if (dist < best) {
+      best = dist;
+      tied.length = 0;
+      tied.push(i);
+    } else if (dist === best) {
+      tied.push(i);
+    }
+  }
+  if (!tied.length) return null;
+  const pick = Math.min(tied.length - 1, Math.floor(rng() * tied.length));
+  return tied[pick]!;
+}
+
+export interface ColumnCard {
+  atk: number;
+  hp: number;
+  type: string;
+}
+
+function strikeDamage(attacker: ColumnCard, defender: ColumnCard): number {
+  return Math.max(1, Math.ceil(attacker.atk * getTypeMultiplier(attacker.type, defender.type)));
+}
+
+/** Más alto = el rival mata antes de lo que muere. */
+function matchupScore(self: ColumnCard, foe: ColumnCard): number {
+  const dealt = strikeDamage(self, foe);
+  const taken = strikeDamage(foe, self);
+  return dealt / Math.max(1, foe.hp) - taken / Math.max(1, self.hp);
+}
+
+/**
+ * Ordena la columna para enfrentar al oponente.
+ * Primero cubre las amenazas más grandes que puede tener enfrente.
+ * Las cartas que sobran quedan al final.
+ */
+export function orderColumnAgainstOpponent<T extends ColumnCard>(
+  column: readonly T[],
+  opponent: readonly T[],
+): T[] {
+  if (column.length <= 1 || opponent.length === 0) return [...column];
+  const rows = Math.min(column.length, opponent.length);
+  const remaining = [...column];
+  const assignment: Array<T | undefined> = Array.from({ length: rows });
+  const threats = Array.from({ length: rows }, (_, i) => i).sort(
+    (a, b) => opponent[b].atk * opponent[b].hp - opponent[a].atk * opponent[a].hp,
+  );
+  for (const row of threats) {
+    let bestAt = 0;
+    let bestScore = -Infinity;
+    for (let i = 0; i < remaining.length; i++) {
+      const score = matchupScore(remaining[i], opponent[row]);
+      if (score > bestScore) {
+        bestScore = score;
+        bestAt = i;
+      }
+    }
+    assignment[row] = remaining.splice(bestAt, 1)[0];
+  }
+  return [...assignment.filter((card): card is T => card != null), ...remaining];
+}
+
+/** Siguiente fila, desde `start`, con al menos una carta viva. */
+export function firstLivingRow(
+  player: readonly RowFighter[],
+  rival: readonly RowFighter[],
+  start: number,
+): number | null {
+  const rows = Math.max(player.length, rival.length);
+  if (rows === 0) return null;
+  const origin = ((Math.floor(start) % rows) + rows) % rows;
+  for (let n = 0; n < rows; n++) {
+    const i = (origin + n) % rows;
+    const alive = (card: RowFighter | undefined) => !!card && (card.currentHp ?? 0) > 0;
+    if (alive(player[i]) || alive(rival[i])) return i;
+  }
+  return null;
+}
+
 export function applySimultaneousExchange(
   p: StrikeParticipant,
   r: StrikeParticipant,

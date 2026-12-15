@@ -45,6 +45,8 @@ export class CardComponent implements OnDestroy {
   statPopoverEnabled = input(true);
   /** Barra de PV animada: solo batalla; fuera del marco con aspect-ratio. */
   showHpBar = input(false);
+  /** En el duelo, la vida se lee actual/máximo dentro de la fila de stats. */
+  hpFraction = input(false);
   isActive = input(false);
   isDead = input(false);
   isVanishing = input(false);

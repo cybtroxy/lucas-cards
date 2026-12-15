@@ -1,46 +1,43 @@
 <section id="screen-menu" class="screen active">
-  <div class="bg-landscape"></div>
-  <div class="menu-wrap">
-    <h1 class="game-title">
-      <span class="title-flourish">⚔</span>
-      Las Cartas de Lucas
-      <span class="title-flourish">⚔</span>
+  <img class="menu-bg" src="menu/menu-bg.webp" alt="" />
+  <div class="menu-stage">
+    <h1 class="menu-logo-wrap">
+      <img class="menu-logo" src="menu/menu-logo.png" alt="Las Cartas de Lucas" />
     </h1>
-    <p class="game-subtitle">Elige tu mazo. Enfrenta al rival. Conquista la arena.</p>
+    <p class="menu-tagline">{{ i18n.tUi('menuTagline') }}</p>
 
-    <div class="menu-actions">
-      <button type="button" class="btn-primary" (click)="play()">JUGAR</button>
-      <button type="button" class="btn-secondary" (click)="toggleHow()">¿Cómo se juega?</button>
-    </div>
-
-    <div class="lang-switch" role="group" aria-label="Idioma / Language">
-      <button
-        type="button"
-        class="lang-btn"
-        [class.is-active]="i18n.lang() === 'es'"
-        data-lang="es"
-        title="Español"
-        (click)="setLang('es')"
-      >
-        ES
-      </button>
-      <button
-        type="button"
-        class="lang-btn"
-        [class.is-active]="i18n.lang() === 'en'"
-        data-lang="en"
-        title="English"
-        (click)="setLang('en')"
-      >
-        EN
-      </button>
+    <div class="menu-dock">
+      <button type="button" class="menu-play" (click)="play()">{{ i18n.tUi('menuPlay') }}</button>
+      <button type="button" class="menu-how" (click)="toggleHow()">{{ i18n.tUi('menuHow') }}</button>
+      <div class="menu-lang" role="group" [attr.aria-label]="i18n.tUi('menuLangAria')">
+        <button
+          type="button"
+          class="menu-lang__btn"
+          [class.is-active]="i18n.lang() === 'es'"
+          data-lang="es"
+          title="Español"
+          (click)="setLang('es')"
+        >
+          ES
+        </button>
+        <button
+          type="button"
+          class="menu-lang__btn"
+          [class.is-active]="i18n.lang() === 'en'"
+          data-lang="en"
+          title="English"
+          (click)="setLang('en')"
+        >
+          EN
+        </button>
+      </div>
     </div>
   </div>
 
   @if (howOpen()) {
     <div class="modal-backdrop" (click)="closeHow()">
       <div class="modal" role="dialog" aria-modal="true" aria-labelledby="how-title" (click)="$event.stopPropagation()">
-        <h2 id="how-title">¿Cómo se juega?</h2>
+        <h2 id="how-title">{{ i18n.tUi('menuHow') }}</h2>
         <ol class="rules">
           <li>
             <strong>Serie:</strong> ganas la serie con <strong>10 victorias de partida</strong> (duelos completos). Si
@@ -61,7 +58,7 @@
           </li>
           <li><strong>Daño:</strong> ⚔️ ataque y ❤️ vida; a 0 PV la carta cae.</li>
         </ol>
-        <button type="button" class="btn-primary" (click)="closeHow()">¡Entendido!</button>
+        <button type="button" class="btn-primary" (click)="closeHow()">{{ i18n.tUi('menuUnderstood') }}</button>
       </div>
     </div>
   }

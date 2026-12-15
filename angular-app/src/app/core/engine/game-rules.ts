@@ -247,9 +247,8 @@ export function fillShopOffers(
 }
 
 /**
- * Mazo rival: como máximo tantas cartas como huecos permitidos en esa partida (`maxSelectableSlotsForPartida`).
- * Objetivo de tamaño: suele ser ese máximo; con 20% lleva una menos; con 10% dos menos (70% máximo completo).
- * Si las monedas no alcanzan, puede quedar por debajo del objetivo; siempre ≥ 1 carta.
+ * Mazo rival de respaldo: exactamente los huecos permitidos en esa partida
+ * (`maxSelectableSlotsForPartida`). Si el presupuesto no alcanza, completa con las más baratas.
  */
 export function pickRivalDeckBase(
   rivalCoins: number,
@@ -262,11 +261,7 @@ export function pickRivalDeckBase(
   const pool = catalog.length > 0 ? catalog : CARDS;
 
   const maxSlots = maxSelectableSlotsForPartida(partidaNumber);
-  const u = rng();
-  let deficit = 0;
-  if (u < 0.1) deficit = 2;
-  else if (u < 0.3) deficit = 1;
-  const targetN = Math.max(1, maxSlots - deficit);
+  const targetN = maxSlots;
 
   for (let tryN = 0; tryN < 40; tryN++) {
     const sh = pool.slice().sort(() => rng() - 0.5);

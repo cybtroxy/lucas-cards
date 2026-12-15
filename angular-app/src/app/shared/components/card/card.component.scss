@@ -45,14 +45,14 @@
     0 2px 0 #854d0e;
 }
 
-/* Misma referencia vertical que `.card-level` (lucas-cards.scss), esquina superior derecha. */
+/* Esquina superior derecha del arte. */
 .card-stat-lupa {
   position: absolute;
   z-index: 6;
-  top: calc(var(--card-art-inset-top) + 6px);
-  right: calc(var(--card-art-inset-side) + 6px);
-  width: 28px;
-  height: 28px;
+  top: calc(var(--card-art-inset-top) + 1.2cqi);
+  right: calc(var(--card-art-inset-side) + 1.2cqi);
+  width: clamp(18px, 15cqi, 30px);
+  height: clamp(18px, 15cqi, 30px);
   padding: 0;
   margin: 0;
   background: transparent;
@@ -79,6 +79,110 @@
 .card-stat-lupa:focus-visible {
   outline: 2px solid rgba(245, 196, 81, 0.65);
   outline-offset: 2px;
+}
+
+.hp-fraction {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.6em;
+  height: 1.15em;
+  padding: 0 0.35em;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  line-height: 1;
+}
+
+.hp-fraction__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  max-width: 100%;
+  border-radius: inherit;
+  transition: width 300ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-fraction__fill {
+    transition: none;
+  }
+}
+
+.hp-fraction__label {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.92em;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.card.roster,
+.card.duel {
+  aspect-ratio: 4 / 3;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.card.roster.dead {
+  filter: grayscale(100%);
+  opacity: 1;
+  transform: none;
+}
+
+.card.roster:hover,
+.card.duel:hover {
+  transform: none;
+}
+
+.card.duel {
+  /* El daño y la curación flotan encima del marco. */
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+}
+
+.card.duel .card-inner {
+  overflow: visible;
+  border-radius: 0;
+}
+
+.card.roster .stats,
+.card.duel .stats {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.card.roster > .card-stack-stars,
+.card.duel > .card-stack-stars {
+  top: calc(var(--card-art-inset-top) + 1cqi);
+  right: calc(var(--card-art-inset-side) + 1cqi);
+  bottom: auto;
+  left: auto;
+  transform: none;
+  justify-content: flex-end;
+  font-size: 16cqi;
+  gap: 0.12em;
+}
+
+.card.duel > .card-stack-stars {
+  font-size: clamp(12px, 8cqi, 18px);
+}
+
+.card.roster .stats {
+  font-size: 9cqi;
+  padding: 0.22em 0.45em;
+}
+
+.card.roster .stats .ico {
+  font-size: 1.2em;
+}
+
+.card.roster .stats .stat {
+  gap: 0.28em;
 }
 
 .card-stat-popover {

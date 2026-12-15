@@ -20,15 +20,16 @@
   --hp-bad: #ef4444;
   --shadow: 0 12px 32px rgba(0,0,0,.45);
   --radius: 14px;
-  /* Cartas: mismo aspecto que el arte PNG (224×300). */
-  --lucas-card-aspect: 224 / 300;
-  /* Recorte del arte bajo el PNG de borde (263×351; insets = máx. entre `border-1`…`border-5` vía alpha del hueco). */
-  --card-art-inset-top: 6.3%;
-  --card-art-inset-bottom: 6%;
-  --card-art-inset-side: 10.3%;
-  --card-art-inner-radius: 13px;
+  /* Cartas apaisadas 4:3. */
+  --lucas-card-aspect: 4 / 3;
+  /* Arte bajo el marco 1600×1200. El hueco empieza ~4.6% / 6.2%; el recorte entra un poco bajo el metal. */
+  --card-art-inset-top: 5.4%;
+  --card-art-inset-bottom: 5.4%;
+  --card-art-inset-side: 3.9%;
+  --card-art-inner-radius: 4px;
   --card-shell-radius: 18px;
-  /* Selección: mismo ancho fijo para tienda, mazo y placeholders (alto vía aspect-ratio 224:300 en .card / huecos). */
+  /* Selección: mismo marco 4:3 que el resto de las cartas. */
+  --lucas-select-card-aspect: 4 / 3;
   --lucas-select-slot-width: 160px;
   --lucas-select-card-gap: 16px;
   --lucas-select-placeholder-border: 2px dashed rgba(148, 163, 184, 0.28);
@@ -322,65 +323,6 @@ app-result-page {
 .rules .ico { font-size: 1.1em; }
 
 /* ===== Pantalla Selección ===== */
-/* Chips fijos bajo la barra de serie: ronda de referencia (izq.) y saldo (dcha.). */
-#screen-select .select-round-mob,
-#screen-select .select-coins-mob {
-  position: fixed;
-  top: calc(env(safe-area-inset-top, 0px) + 52px);
-  z-index: 1001;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.92);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink, #eaf0ff);
-  pointer-events: none;
-  box-sizing: border-box;
-}
-
-#screen-select .select-round-mob {
-  left: max(10px, env(safe-area-inset-left, 0px) + 8px);
-  border: 1px solid rgba(245, 196, 81, 0.35);
-}
-
-#screen-select .select-round-mob__label {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-dim, #aab4d4);
-}
-
-#screen-select .select-round-mob__value {
-  font-family: 'Cinzel', serif;
-  font-size: 16px;
-  font-weight: 800;
-  color: var(--gold, #f5c451);
-  line-height: 1;
-}
-
-#screen-select .select-coins-mob {
-  right: max(10px, env(safe-area-inset-right, 0px) + 8px);
-  gap: 4px;
-  border: 1px solid rgba(74, 222, 128, 0.35);
-}
-
-#screen-select .select-coins-mob__icon {
-  font-size: 1.1em;
-  line-height: 1;
-}
-
-#screen-select .select-coins-mob__value {
-  font-family: 'Cinzel', serif;
-  font-size: 16px;
-  font-weight: 800;
-  color: #4ade80;
-  line-height: 1;
-}
 
 .result-series-note { font-size: 15px; color: var(--gold); margin: 0 0 16px; min-height: 1.2em; }
 .result-actions { flex-wrap: wrap; }
@@ -392,8 +334,9 @@ app-result-page {
   overflow-x: hidden;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding-top: calc(env(safe-area-inset-top, 0px) + 100px);
+  padding-top: calc(env(safe-area-inset-top, 0px) + 52px);
   box-sizing: border-box;
+  background: #070d22;
 }
 /* Solo selección: fondo fijo para que al hacer scroll no quede franja bajo la barra de serie.
    Menú / batalla / resultado: el .bg-landscape sigue absolute dentro de .screen (inset:0 del host)
@@ -404,6 +347,11 @@ app-result-page {
   width: 100%;
   min-height: 100dvh;
   min-height: -webkit-fill-available;
+  background: radial-gradient(ellipse 90% 42% at 50% 0%, #18244a 0%, #070d22 58%);
+}
+#screen-select .bg-landscape::before,
+#screen-select .bg-landscape::after {
+  display: none;
 }
 
 #screen-select .select-body {
@@ -537,7 +485,7 @@ app-result-page {
   }
 }
 
-/* Hueco fijo en la tienda: misma huella que app-card (224×300). */
+/* Hueco fijo en la tienda: misma huella 4:3 que la carta. */
 .shop-offer-placeholder {
   box-sizing: border-box;
   width: 100%;
@@ -709,10 +657,11 @@ app-result-page {
    Marco por PNG (`/cards-art/border/border-{nivel}.png`); el color de nivel se ve en el marco. */
 .card {
   position: relative;
+  container-type: inline-size;
   box-sizing: border-box;
   width: 100%;
   aspect-ratio: var(--lucas-card-aspect);
-  border-radius: 0;
+  border-radius: 6% / 8%;
   padding: 0;
   background: transparent;
   box-shadow: none;
@@ -792,48 +741,6 @@ app-result-page {
 .card .stats .atk { color: #fff; }
 .card .stats .hp  { color: #fff; }
 
-/* Nivel (color alineado al PNG de borde por nivel). */
-.card .card-level {
-  position: absolute;
-  top: calc(var(--card-art-inset-top) + 6px);
-  left: calc(var(--card-art-inset-side) + 6px);
-  z-index: 5;
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 14px;
-  line-height: 1;
-  border: 2px solid rgba(255, 255, 255, 0.38);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-  pointer-events: none;
-}
-.card.card--l1 .card-level {
-  background: linear-gradient(180deg, #b0b0b0, #757575);
-  color: #1f1f1f;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-.card.card--l2 .card-level {
-  background: linear-gradient(180deg, #4caf50, #2e7d32);
-  color: #fff;
-}
-.card.card--l3 .card-level {
-  background: linear-gradient(180deg, #2196f3, #1565c0);
-  color: #fff;
-}
-.card.card--l4 .card-level {
-  background: linear-gradient(180deg, #9c27b0, #6a1b9a);
-  color: #fff;
-}
-.card.card--l5 .card-level {
-  background: linear-gradient(180deg, #ffd700, #b8860b);
-  color: #3d2f06;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-
 /* Barra de PV en batalla: encima del contenido de la carta, 80% del ancho, píldora. */
 .card .card-hpbar {
   position: absolute;
@@ -874,7 +781,7 @@ app-card {
 .card.dim { filter: grayscale(.5) brightness(.7); cursor: pointer; }
 .card:hover { transform: translateY(-3px); }
 
-/* Ancho de columna en combate: el marco mantiene aspecto 224:300 dentro del host. */
+/* Ancho de columna en combate: el marco mantiene el aspecto 4:3 dentro del host. */
 #screen-battle .side app-card {
   flex: 0 0 auto;
   min-width: 160px;
@@ -2021,4 +1928,33 @@ app-card {
   #screen-result .result-combat-log-dialog-inner {
     max-height: min(59.5vh, 504px);
   }
+}
+
+/* Tienda: el marco es el PNG 4:3; el círculo de nivel usa el color del metal. */
+#screen-select .card {
+  aspect-ratio: var(--lucas-select-card-aspect, 4 / 3);
+  border: 0;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  background: transparent;
+}
+#screen-select .card:hover {
+  transform: translateY(-2px);
+}
+#screen-select .card .stats {
+  padding: 3px 4px;
+  background: rgba(0, 0, 0, 0.75);
+  font-size: clamp(10px, 2.8vw, 13px);
+}
+#screen-select .card .stats .ico {
+  font-size: 0.95em;
+}
+#screen-select .card > .card-stack-stars {
+  top: calc(var(--card-art-inset-top) + 1.2cqi);
+  right: calc(var(--card-art-inset-side) + 18cqi);
+  bottom: auto;
+  left: auto;
+  transform: none;
+  justify-content: flex-end;
+  font-size: 13px;
+  gap: 1px;
 }

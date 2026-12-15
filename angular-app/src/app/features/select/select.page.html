@@ -1,46 +1,62 @@
-<section id="screen-select" class="screen active" aria-label="Elige tu mazo">
+<section id="screen-select" class="screen active" [attr.aria-label]="i18n.tUi('selectScreenAria')">
   <div class="bg-landscape"></div>
-  <div
-    class="select-round-mob"
-    role="status"
-    aria-live="polite"
-    [attr.aria-label]="'Round ' + shopAsaltoRef()"
-  >
-    <span class="select-round-mob__label">Round</span>
-    <span class="select-round-mob__value">{{ shopAsaltoRef() }}</span>
-  </div>
-  <div
-    class="select-coins-mob"
-    role="status"
-    aria-live="polite"
-    [attr.aria-label]="i18n.tUi('selectShopCoinsAria')"
-  >
-    <span class="select-coins-mob__icon" aria-hidden="true">💰</span>
-    <span class="select-coins-mob__value">{{ shopCoinsLeft() }}</span>
-  </div>
 
-  <div class="select-body">
-    <div class="my-deck-section">
-      <h3 class="section-title">Mis cartas</h3>
-      <p class="section-hint">
-        Pulsa una carta de la <strong>tienda</strong> para añadir o apilar; pulsa un hueco lleno para <strong>retirar todo el grupo</strong> (recuperas 💰 según estrellas).
-        <strong>Arrastra</strong> para reordenar huecos.
-      </p>
+  <div class="select-stage">
+    <header class="select-head">
+      <div
+        class="select-pill"
+        role="status"
+        aria-live="polite"
+        [attr.aria-label]="i18n.tUi('selectRound') + ' ' + shopAsaltoRef()"
+      >
+        <span class="select-pill__text">{{ i18n.tUi('selectRound') }} {{ shopAsaltoRef() }}</span>
+      </div>
+      <h1 class="select-brand">
+        <span class="select-brand__name">Las Cartas de Lucas</span>
+        <span class="select-brand__gem" aria-hidden="true"></span>
+      </h1>
+      <div
+        class="select-pill select-pill--coins"
+        role="status"
+        aria-live="polite"
+        [attr.aria-label]="i18n.tUi('selectShopCoinsAria')"
+      >
+        <span class="select-coin" aria-hidden="true"></span>
+        <span class="select-pill__text">{{ shopCoinsLeft() }}</span>
+      </div>
+    </header>
+
+    <section class="my-deck-section select-panel select-panel--deck">
+      <header class="select-panel__head">
+        <img class="select-panel__icon" src="shop/icon-hands.png" alt="" />
+        <div class="select-panel__titles">
+          <h2>{{ i18n.tUi('selectMyCards') }}</h2>
+          <p>{{ i18n.tUi('selectDeckHint') }}</p>
+        </div>
+        <p
+          class="select-panel__count"
+          role="status"
+          [attr.aria-label]="filledSlots() + ' ' + i18n.tUi('selectDeckCountOf') + ' ' + maxSlots()"
+        >
+          {{ filledSlots() }}/{{ maxSlots() }}
+        </p>
+      </header>
       @if (maxSlots() > 0) {
         <div
           id="my-cards"
           class="my-deck-row my-cards-deck"
+          [attr.data-cols]="myCardsColumns()"
           cdkDropList
           (cdkDropListDropped)="drop($event)"
           role="region"
-          aria-label="Mis cartas"
+          [attr.aria-label]="i18n.tUi('selectMyCardsAria')"
         >
           @for (slot of game().deckSlots; track slot.uid) {
             @if (isEmptyDeckSlot(slot)) {
               <div cdkDrag class="card-drag-wrap card-drag-wrap--empty-deck-slot">
-                <div class="deck-slot-placeholder" aria-hidden="true">
-                  <span class="deck-slot-placeholder__dashed"></span>
-                  <span class="deck-slot-placeholder__label">Vacío</span>
+                <div class="deck-slot-placeholder">
+                  <span class="deck-slot-placeholder__order">{{ $index + 1 }}</span>
+                  <span class="deck-slot-placeholder__label">{{ i18n.tUi('selectEmpty') }}</span>
                 </div>
               </div>
             } @else {
@@ -57,28 +73,35 @@
             }
           }
           @for (p of placeholderSlots(); track p) {
-            <div class="deck-slot-placeholder" aria-hidden="true">
-              <span class="deck-slot-placeholder__dashed"></span>
-              <span class="deck-slot-placeholder__label">Vacío</span>
+            <div class="deck-slot-placeholder">
+              <span class="deck-slot-placeholder__order">{{ game().deckSlots.length + p + 1 }}</span>
+              <span class="deck-slot-placeholder__label">{{ i18n.tUi('selectEmpty') }}</span>
             </div>
           }
         </div>
       }
-    </div>
-    <div class="pool-section">
-      <h3 class="section-title">Tienda</h3>
-      <p class="section-hint shop-tier-hint">{{ shopHint() }}</p>
-      <div class="shop-toolbar">
+    </section>
+
+    <section class="pool-section select-panel select-panel--shop">
+      <div class="select-panel__awning" aria-hidden="true"></div>
+      <header class="select-panel__head">
+        <img class="select-panel__icon" src="shop/icon-tent.png" alt="" />
+        <div class="select-panel__titles">
+          <h2>{{ i18n.tUi('selectShop') }}</h2>
+          <p>{{ i18n.tUi('selectShopHint') }}</p>
+        </div>
         <button
           type="button"
-          class="btn-secondary"
+          class="select-refresh"
           id="btn-shop-refresh"
           [disabled]="shopCoinsLeft() < shopRefreshCost()"
           (click)="refreshShop()"
         >
-          Refrescar tienda <span aria-hidden="true">(−💰{{ shopRefreshCost() }})</span>
+          {{ i18n.tUi('selectRefresh') }}
+          <span class="select-refresh__cost">−{{ shopRefreshCost() }}</span>
+          <span class="select-coin" aria-hidden="true"></span>
         </button>
-      </div>
+      </header>
       <div id="card-pool" class="card-pool">
         @for (slot of game().shopOfferSlots; track slot.slotUid) {
           @if (slot.card; as card) {
@@ -94,23 +117,23 @@
           }
         }
       </div>
-    </div>
-  </div>
+    </section>
 
-  <footer class="select-footer">
-    <div class="select-footer-actions">
-      <button type="button" class="btn-secondary" (click)="backMenu()">← Volver</button>
-      <button type="button" class="btn-primary" id="btn-start-battle" [disabled]="!canStart()" (click)="startBattle()">
-        ¡A la batalla!
-      </button>
-    </div>
-    <div class="select-footer-tools">
-      <button type="button" class="btn-secondary select-glossary-btn" (click)="openGlossary()">
-        {{ i18n.tUi('selectGlossaryBtn') }}
-      </button>
-      <app-audio-settings-fab layout="selectTools" />
-    </div>
-  </footer>
+    <footer class="select-footer">
+      <div class="select-footer-actions">
+        <button type="button" class="select-back" (click)="backMenu()">{{ i18n.tUi('selectBack') }}</button>
+        <button type="button" class="select-battle" id="btn-start-battle" [disabled]="!canStart()" (click)="startBattle()">
+          {{ i18n.tUi('selectBattle') }}
+        </button>
+      </div>
+      <div class="select-footer-tools">
+        <button type="button" class="select-glossary-btn" (click)="openGlossary()">
+          {{ i18n.tUi('selectGlossaryBtn') }}
+        </button>
+        <app-audio-settings-fab layout="selectTools" />
+      </div>
+    </footer>
+  </div>
 
   @if (glossaryOpen()) {
     <div class="select-glossary-backdrop" (click)="closeGlossary()">

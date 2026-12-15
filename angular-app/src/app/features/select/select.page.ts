@@ -15,13 +15,7 @@ import { CardsCatalogService } from '../../core/services/cards-catalog.service';
 import { GameStateService } from '../../core/services/game-state.service';
 import { I18nService } from '../../core/services/i18n.service';
 import { SoundCue, SoundService } from '../../core/services/sound.service';
-import {
-  SHOP_MAX_SAME_CARD,
-  SHOP_OFFER_COUNT,
-  SHOP_REFRESH_COST,
-  shopLevelRangeFromPartida,
-  stackStatsFromCopies,
-} from '../../core/engine/game-rules';
+import { SHOP_REFRESH_COST, stackStatsFromCopies } from '../../core/engine/game-rules';
 import type { Card } from '../../core/models/card.model';
 import {
   isEmptyDeckSlot,
@@ -63,6 +57,11 @@ export class SelectPageComponent implements OnInit, OnDestroy {
 
   readonly maxSlots = computed(() => this.gs.maxSlotsForCurrentSelect());
 
+  /** Cartas ya colocadas en el mazo de esta ronda. */
+  readonly filledSlots = computed(
+    () => this.game().deckSlots.filter((slot) => isFilledDeckSlot(slot)).length,
+  );
+
   readonly placeholderCount = computed(() =>
     Math.max(0, this.maxSlots() - this.game().deckSlots.length),
   );
@@ -71,11 +70,14 @@ export class SelectPageComponent implements OnInit, OnDestroy {
     Array.from({ length: this.placeholderCount() }, (_, i) => i),
   );
 
-  readonly shopHint = computed(() => {
-    const partida = this.gs.game().shopAsaltoForNextSelect;
-    const r = shopLevelRangeFromPartida(partida);
-    const slots = this.maxSlots();
-    return `Partida ${partida}: cada oferta elige nivel al azar con estas gamas — 1–3: 60%·30%·10% (niveles 1–3); 4–6: 30%·40%·20%·10% (niveles 1–4); 7–9: 5%·10%·25%·40%·20%; desde la 10: 20%·30%·50% solo en niveles 3–5. En esta fase pueden salir niveles ${r.min}–${r.max}. Mazo: hasta ${slots} hueco(s) (3 al inicio; +1 cada 2 partidas; máx. 6). ${SHOP_OFFER_COUNT} casillas; la misma carta hasta ${SHOP_MAX_SAME_CARD} veces. Al elegir, el hueco queda vacío hasta refrescar.`;
+  /**
+   * Columnas de «Mis cartas». 3 conserva el ancho de cada carta de la tienda
+   * (1–3, 5–6 huecos: 3+2 o 3+3). 4 las ajusta a un renglón (4) o a 4+3 / 4+4.
+   */
+  readonly myCardsColumns = computed((): 3 | 4 => {
+    const shown = Math.max(this.game().deckSlots.length, this.maxSlots());
+    if (shown <= 3 || shown === 5 || shown === 6) return 3;
+    return 4;
   });
 
   readonly shopCoinsLeft = computed(() => this.gs.selectShopCoinsLeft());

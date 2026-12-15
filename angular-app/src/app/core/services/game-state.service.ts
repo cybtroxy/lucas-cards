@@ -10,7 +10,7 @@ import type {
   CombatLogViewMode,
   GameState,
 } from '../models/game-state.model';
-import type { DeckSlot, FilledDeckSlot } from '../models/deck-slot.model';
+import type { DeckSlot, FilledDeckSlot, PersistedDeckSlot } from '../models/deck-slot.model';
 import {
   isEmptyDeckSlot,
   isFilledDeckSlot,
@@ -22,7 +22,13 @@ import { I18nService } from './i18n.service';
 import { SoundCue, SoundService } from './sound.service';
 import { UserPreferencesService } from './user-preferences.service';
 import type { StrikeParticipant } from '../engine/combat.engine';
-import { applySimultaneousExchange, sumAttackerHealFromStrikeDetail } from '../engine/combat.engine';
+import {
+  applySimultaneousExchange,
+  firstLivingRow,
+  nearestLivingIndex,
+  orderColumnAgainstOpponent,
+  sumAttackerHealFromStrikeDetail,
+} from '../engine/combat.engine';
 import {
   applyCoinsAfterGame,
   awardGloryAfterPartida,
@@ -56,9 +62,72 @@ function createBattleUi(): GameState['battleUi'] {
     rivalDamagePopup: null,
     playerHealPopup: null,
     rivalHealPopup: null,
+    playerStrikeUid: null,
+    rivalStrikeUid: null,
+    playerHitUid: null,
+    rivalHitUid: null,
     fainting: [],
     removedFromArenaUids: [],
   };
+}
+
+const GAME_SESSION_KEY = 'lucas-cards.game-session';
+
+/** Carta en pelea, sin el arte: al volver se rellena desde el catálogo. */
+interface PersistedBattleCard {
+  id: string;
+  uid: string;
+  currentHp: number;
+  alive: boolean;
+  hp: number;
+  atk: number;
+  stackCopies?: number;
+  stackStars?: 0 | 1 | 2 | 3;
+  catalogHp?: number;
+  catalogAtk?: number;
+}
+
+/** Pelea en curso. Si no hay pelea, queda en null y un refresh no revive un combate ya cerrado. */
+interface PersistedBattle {
+  playerDeck: PersistedBattleCard[];
+  rivalDeck: PersistedBattleCard[];
+  battleIdx: { p: number; r: number };
+  fightRow?: number;
+  round: number;
+  speed: number;
+  auto: boolean;
+  paused: boolean;
+  running: true;
+  combatCardZoom: 1 | 2 | 3;
+  combatLogView: CombatLogViewMode;
+  combatLogEntries: CombatLogEntry[];
+  log: string[];
+  removedFromArenaUids: string[];
+}
+
+/** Lo que sobrevive a un refresh: mazo, tienda, serie y, si sigue en curso, la pelea. */
+interface GameSessionSnapshot {
+  v: 1;
+  deckSlots: DeckSlot[];
+  shopOfferSlots: { slotUid: string; cardId: string | null }[];
+  shopRefreshCoinsSpent: number;
+  shopAsaltoForNextSelect: number;
+  coinsForPlayer: number;
+  coinsForRival: number;
+  playerCoinsStart: number;
+  rivalCoinsStart: number;
+  rivalDifficultyThisPartida: GameState['rivalDifficultyThisPartida'];
+  seriesWinsP: number;
+  seriesWinsR: number;
+  gamesInSeries: number;
+  lastPartidaDeckSlots: PersistedDeckSlot[];
+  seriesPartidaOutcomes: BattleWinner[];
+  playerTrophy: number;
+  rivalTrophy: number;
+  spentP: number;
+  spentR: number;
+  battle: PersistedBattle | null;
+  lastResult: BattleResultSnapshot | null;
 }
 
 function createInitialState(): GameState {
@@ -67,6 +136,7 @@ function createInitialState(): GameState {
     playerDeck: [],
     rivalDeck: [],
     battleIdx: { p: 0, r: 0 },
+    fightRow: 0,
     round: 1,
     speed: 1,
     auto: false,
@@ -99,6 +169,172 @@ function createInitialState(): GameState {
   };
 }
 
+function readGameSession(): string | null {
+  try {
+    return sessionStorage.getItem(GAME_SESSION_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function writeGameSession(raw: string): void {
+  try {
+    sessionStorage.setItem(GAME_SESSION_KEY, raw);
+  } catch {
+    /* sesión no disponible (modo privado, cuota) */
+  }
+}
+
+function sessionNum(value: unknown, fallback: number): number {
+  return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+}
+
+function isDeckSlot(value: unknown): value is DeckSlot {
+  if (!value || typeof value !== 'object') return false;
+  const slot = value as DeckSlot;
+  if (typeof slot.uid !== 'string' || !slot.uid) return false;
+  if (isEmptyDeckSlot(slot)) return true;
+  return typeof slot.id === 'string' && Number.isFinite(slot.copies) && slot.copies >= 1;
+}
+
+function persistBattleCard(card: BattleCard): PersistedBattleCard {
+  return {
+    id: card.id,
+    uid: card.uid,
+    currentHp: card.currentHp,
+    alive: card.alive,
+    hp: card.hp,
+    atk: card.atk,
+    stackCopies: card.stackCopies,
+    stackStars: card.stackStars,
+    catalogHp: card.catalogHp,
+    catalogAtk: card.catalogAtk,
+  };
+}
+
+function sessionStars(value: unknown): 0 | 1 | 2 | 3 {
+  return value === 1 || value === 2 || value === 3 ? value : 0;
+}
+
+function reviveBattleCard(value: unknown, findById: (id: string) => Card | undefined): BattleCard | null {
+  if (!value || typeof value !== 'object') return null;
+  const raw = value as PersistedBattleCard;
+  if (typeof raw.id !== 'string' || typeof raw.uid !== 'string' || !raw.uid) return null;
+  const base = findById(raw.id);
+  if (!base) return null;
+  const hp = Math.max(1, sessionNum(raw.hp, base.hp));
+  const atk = Math.max(1, sessionNum(raw.atk, base.atk));
+  const currentHp = Math.max(0, sessionNum(raw.currentHp, hp));
+  return {
+    ...base,
+    hp,
+    atk,
+    currentHp,
+    alive: raw.alive !== false && currentHp > 0,
+    uid: raw.uid,
+    stackCopies: sessionNum(raw.stackCopies, 1),
+    stackStars: sessionStars(raw.stackStars),
+    catalogHp: sessionNum(raw.catalogHp, base.hp),
+    catalogAtk: sessionNum(raw.catalogAtk, base.atk),
+  };
+}
+
+function reviveBattleDeck(value: unknown, findById: (id: string) => Card | undefined): BattleCard[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .map((item) => reviveBattleCard(item, findById))
+    .filter((card): card is BattleCard => card != null);
+}
+
+/** Si el refresh cortó la animación de K.O., el índice sigue en la carta ya muerta. */
+function indexOfLivingFighter(deck: BattleCard[], idx: unknown): number {
+  let i = Math.max(0, Math.floor(sessionNum(idx, 0)));
+  while (i < deck.length && deck[i].currentHp <= 0) i += 1;
+  return i;
+}
+
+function sessionLogEntries(value: unknown): CombatLogEntry[] {
+  if (!Array.isArray(value)) return [];
+  const out: CombatLogEntry[] = [];
+  for (const item of value) {
+    if (!item || typeof item !== 'object') continue;
+    const entry = item as CombatLogEntry;
+    if (entry.kind === 'html' && typeof entry.html === 'string') {
+      out.push({ kind: 'html', html: entry.html });
+    } else if (
+      entry.kind === 'round' &&
+      typeof entry.round === 'number' &&
+      entry.exchange &&
+      typeof entry.exchange === 'object'
+    ) {
+      out.push({ kind: 'round', round: entry.round, exchange: entry.exchange });
+    }
+  }
+  return out;
+}
+
+function sessionResult(value: unknown): BattleResultSnapshot | null {
+  if (!value || typeof value !== 'object') return null;
+  const result = value as BattleResultSnapshot;
+  if (result.winner !== 'player' && result.winner !== 'rival' && result.winner !== 'draw') return null;
+  if (typeof result.title !== 'string' || !Array.isArray(result.statsRows)) return null;
+  return result;
+}
+
+function battleSpeed(value: unknown, paused: boolean): number {
+  if (paused) return 0;
+  return value === 2 || value === 3 || value === 5 ? value : 1;
+}
+
+function battleSnapshot(g: GameState): PersistedBattle | null {
+  if (!g.running || g.playerDeck.length < MIN_DECK || g.rivalDeck.length < MIN_DECK) return null;
+  return {
+    playerDeck: g.playerDeck.map(persistBattleCard),
+    rivalDeck: g.rivalDeck.map(persistBattleCard),
+    battleIdx: { p: g.battleIdx.p, r: g.battleIdx.r },
+    fightRow: g.fightRow,
+    round: g.round,
+    speed: g.speed,
+    auto: g.auto,
+    paused: g.paused,
+    running: true,
+    combatCardZoom: g.combatCardZoom,
+    combatLogView: g.combatLogView,
+    combatLogEntries: g.combatLogEntries,
+    log: g.log,
+    removedFromArenaUids: g.battleUi.removedFromArenaUids,
+  };
+}
+
+function snapshotFromState(g: GameState): GameSessionSnapshot {
+  return {
+    v: 1,
+    deckSlots: g.deckSlots,
+    shopOfferSlots: g.shopOfferSlots.map((slot) => ({
+      slotUid: slot.slotUid,
+      cardId: slot.card?.id ?? null,
+    })),
+    shopRefreshCoinsSpent: g.shopRefreshCoinsSpent,
+    shopAsaltoForNextSelect: g.shopAsaltoForNextSelect,
+    coinsForPlayer: g.coinsForPlayer,
+    coinsForRival: g.coinsForRival,
+    playerCoinsStart: g.playerCoinsStart,
+    rivalCoinsStart: g.rivalCoinsStart,
+    rivalDifficultyThisPartida: g.rivalDifficultyThisPartida,
+    seriesWinsP: g.seriesWinsP,
+    seriesWinsR: g.seriesWinsR,
+    gamesInSeries: g.gamesInSeries,
+    lastPartidaDeckSlots: g.lastPartidaDeckSlots,
+    seriesPartidaOutcomes: g.seriesPartidaOutcomes,
+    playerTrophy: g.playerTrophy,
+    rivalTrophy: g.rivalTrophy,
+    spentP: g.spentP,
+    spentR: g.spentR,
+    battle: battleSnapshot(g),
+    lastResult: null,
+  };
+}
+
 @Injectable({ providedIn: 'root' })
 export class GameStateService {
   private readonly router = inject(Router);
@@ -107,13 +343,18 @@ export class GameStateService {
   private readonly sound = inject(SoundService);
   private readonly userPrefs = inject(UserPreferencesService);
 
+  /** La pelea guardada sigue en curso: la pantalla de batalla vuelve a arrancar el bucle. */
+  private pendingBattleResume = false;
+  private battleLoopStarted = false;
+  private restoredLastResult: BattleResultSnapshot | null = null;
+
   /** Estado único del juego (signal + observable equivalente a BehaviorSubject). */
-  private readonly _game = signal<GameState>(createInitialState());
+  private readonly _game = signal<GameState>(this.restoreSession());
   readonly game = this._game.asReadonly();
   /** @deprecated Preferir `game()`; se expone para integraciones RxJS. */
   readonly state$ = toObservable(this._game);
 
-  readonly lastResult = signal<BattleResultSnapshot | null>(null);
+  readonly lastResult = signal<BattleResultSnapshot | null>(this.restoredLastResult);
 
   private myCardsDeckDndT = 0;
 
@@ -121,11 +362,124 @@ export class GameStateService {
     const g = structuredClone(this._game()) as GameState;
     updater(g);
     this._game.set(g);
+    this.persistSession(g);
   }
 
   initSeries(): void {
-    this._game.set(createInitialState());
+    const next = createInitialState();
+    this._game.set(next);
     this.lastResult.set(null);
+    this.pendingBattleResume = false;
+    this.battleLoopStarted = false;
+    this.persistSession(next);
+  }
+
+  /** La pantalla de batalla llama esto al abrirse. Solo reanuda una pelea recuperada de la sesión. */
+  ensureBattleLoop(): void {
+    if (!this.pendingBattleResume || this.battleLoopStarted || !this._game().running) return;
+    this.pendingBattleResume = false;
+    this.battleLoopStarted = true;
+    setTimeout(() => {
+      if (this._game().running) void this.runTurnLoop();
+    }, 400);
+  }
+
+  /** Recupera mazo, tienda, serie y la pelea en curso tras un refresh. */
+  private restoreSession(): GameState {
+    const raw = readGameSession();
+    if (!raw) return createInitialState();
+    try {
+      const saved = JSON.parse(raw) as Partial<GameSessionSnapshot>;
+      if (saved.v !== 1 || !Array.isArray(saved.deckSlots) || !Array.isArray(saved.shopOfferSlots)) {
+        return createInitialState();
+      }
+      const base = createInitialState();
+      base.deckSlots = saved.deckSlots.filter(isDeckSlot);
+      base.shopOfferSlots = saved.shopOfferSlots
+        .filter((slot) => slot && typeof slot.slotUid === 'string' && slot.slotUid)
+        .map((slot) => {
+          const found = slot.cardId ? this.catalog.findById(slot.cardId) : undefined;
+          return { slotUid: slot.slotUid, card: found ? { ...found } : null };
+        });
+      base.shopRefreshCoinsSpent = sessionNum(saved.shopRefreshCoinsSpent, 0);
+      base.shopAsaltoForNextSelect = sessionNum(saved.shopAsaltoForNextSelect, 1);
+      base.coinsForPlayer = sessionNum(saved.coinsForPlayer, INITIAL_PLAYER_COINS);
+      base.coinsForRival = sessionNum(saved.coinsForRival, INITIAL_PLAYER_COINS);
+      base.playerCoinsStart = sessionNum(saved.playerCoinsStart, base.coinsForPlayer);
+      base.rivalCoinsStart = sessionNum(saved.rivalCoinsStart, base.coinsForRival);
+      base.rivalDifficultyThisPartida =
+        saved.rivalDifficultyThisPartida === 'easy' ||
+        saved.rivalDifficultyThisPartida === 'normal' ||
+        saved.rivalDifficultyThisPartida === 'hard'
+          ? saved.rivalDifficultyThisPartida
+          : null;
+      base.seriesWinsP = sessionNum(saved.seriesWinsP, 0);
+      base.seriesWinsR = sessionNum(saved.seriesWinsR, 0);
+      base.gamesInSeries = sessionNum(saved.gamesInSeries, 0);
+      base.lastPartidaDeckSlots = Array.isArray(saved.lastPartidaDeckSlots)
+        ? saved.lastPartidaDeckSlots.filter(
+            (slot) => slot && typeof slot.id === 'string' && Number.isFinite(slot.copies) && slot.copies >= 1,
+          )
+        : [];
+      base.seriesPartidaOutcomes = Array.isArray(saved.seriesPartidaOutcomes)
+        ? saved.seriesPartidaOutcomes.filter(
+            (outcome): outcome is BattleWinner =>
+              outcome === 'player' || outcome === 'rival' || outcome === 'draw',
+          )
+        : [];
+      base.playerTrophy = sessionNum(saved.playerTrophy, 0);
+      base.rivalTrophy = sessionNum(saved.rivalTrophy, 0);
+      base.spentP = sessionNum(saved.spentP, 0);
+      base.spentR = sessionNum(saved.spentR, 0);
+      this.restoredLastResult = sessionResult(saved.lastResult);
+      this.restoreBattle(base, saved.battle);
+      return base;
+    } catch {
+      return createInitialState();
+    }
+  }
+
+  private restoreBattle(base: GameState, saved: PersistedBattle | null | undefined): void {
+    if (!saved || saved.running !== true) return;
+    const findById = (id: string) => this.catalog.findById(id);
+    const playerDeck = reviveBattleDeck(saved.playerDeck, findById);
+    const rivalDeck = reviveBattleDeck(saved.rivalDeck, findById);
+    if (playerDeck.length < MIN_DECK || rivalDeck.length < MIN_DECK) return;
+    const paused = saved.paused === true;
+    base.playerDeck = playerDeck;
+    base.rivalDeck = rivalDeck;
+    base.battleIdx = {
+      p: indexOfLivingFighter(playerDeck, saved.battleIdx?.p),
+      r: indexOfLivingFighter(rivalDeck, saved.battleIdx?.r),
+    };
+    const rows = Math.max(playerDeck.length, rivalDeck.length, 1);
+    const savedRow = sessionNum(saved.fightRow, sessionNum(saved.battleIdx?.p, 0));
+    base.fightRow = Math.min(rows - 1, Math.max(0, Math.floor(savedRow)));
+    base.round = Math.max(1, Math.floor(sessionNum(saved.round, 1)));
+    base.paused = paused;
+    base.auto = saved.auto === true;
+    base.speed = battleSpeed(saved.speed, paused);
+    base.running = true;
+    base.endedReason = null;
+    base.combatCardZoom = saved.combatCardZoom === 1 || saved.combatCardZoom === 3 ? saved.combatCardZoom : 2;
+    base.combatLogView =
+      saved.combatLogView === 'float' || saved.combatLogView === 'modal' ? saved.combatLogView : 'min';
+    base.combatLogEntries = sessionLogEntries(saved.combatLogEntries);
+    base.log = Array.isArray(saved.log) ? saved.log.filter((line) => typeof line === 'string') : [];
+    const removed = Array.isArray(saved.removedFromArenaUids)
+      ? saved.removedFromArenaUids.filter((uid) => typeof uid === 'string' && uid)
+      : [];
+    for (const card of [...playerDeck, ...rivalDeck]) {
+      if (card.currentHp <= 0 && !removed.includes(card.uid)) removed.push(card.uid);
+    }
+    base.battleUi = { ...createBattleUi(), removedFromArenaUids: removed };
+    this.pendingBattleResume = true;
+  }
+
+  private persistSession(g: GameState): void {
+    const snap = snapshotFromState(g);
+    snap.lastResult = this.lastResult();
+    writeGameSession(JSON.stringify(snap));
   }
 
   /** Entrar a selección desde menú: reinicia serie y abre pool. */
@@ -314,9 +668,13 @@ export class GameStateService {
         catalog: this.catalog.cards,
         rng: Math.random,
       });
-      g.rivalDeck = rivalSel.deckSlots.map((slot) => this.instantiateFromSlot(slot));
+      g.rivalDeck = orderColumnAgainstOpponent(
+        rivalSel.deckSlots.map((slot) => this.instantiateFromSlot(slot)),
+        g.playerDeck,
+      );
       g.spentR = g.rivalDeck.reduce((s, c) => s + (Number(c.level) || 0), 0);
       g.battleIdx = { p: 0, r: 0 };
+      g.fightRow = 0;
       g.round = 1;
       g.endedReason = null;
       g.log = [];
@@ -345,6 +703,8 @@ export class GameStateService {
         'La partida comienza. <strong>Asaltos simultáneos</strong> — ambas cartas atacan a la vez; puede haber doble K.O.',
       );
     });
+    this.pendingBattleResume = false;
+    this.battleLoopStarted = true;
     void this.router.navigate(['/battle']);
     setTimeout(() => void this.runTurnLoop(), 900);
   }
@@ -435,30 +795,24 @@ export class GameStateService {
     await this.wait(this.speedToMs(baseMs));
   }
 
-  private activeCard(side: 'player' | 'rival'): BattleCard | null {
+  private winnerFromDecks(): BattleWinner | null {
     const g = this._game();
-    if (side === 'player') return g.playerDeck[g.battleIdx.p] ?? null;
-    return g.rivalDeck[g.battleIdx.r] ?? null;
+    const playerAlive = g.playerDeck.some((c) => c.currentHp > 0);
+    const rivalAlive = g.rivalDeck.some((c) => c.currentHp > 0);
+    if (playerAlive && rivalAlive) return null;
+    if (!playerAlive && !rivalAlive) return 'draw';
+    return playerAlive ? 'player' : 'rival';
   }
 
   private async runTurnLoop(): Promise<void> {
     while (this._game().running) {
-      const p = this.activeCard('player');
-      const r = this.activeCard('rival');
-      if (!p && !r) {
-        this.finishBattle('draw');
-        return;
-      }
-      if (!p) {
-        this.finishBattle('rival');
-        return;
-      }
-      if (!r) {
-        this.finishBattle('player');
+      const early = this.winnerFromDecks();
+      if (early) {
+        this.finishBattle(early);
         return;
       }
 
-      let g = this._game();
+      const g = this._game();
       if (g.round > MAX_DUEL_ASALTOS) {
         const isEn = this.i18n.isEn();
         this.setGame((s) => {
@@ -472,39 +826,73 @@ export class GameStateService {
         return;
       }
 
+      const row = firstLivingRow(g.playerDeck, g.rivalDeck, g.fightRow);
+      if (row == null) {
+        this.finishBattle(this.winnerFromDecks() ?? 'draw');
+        return;
+      }
+      if (row !== g.fightRow) {
+        this.setGame((s) => {
+          s.fightRow = row;
+        });
+      }
+
       await this.pace(600);
       if (!this._game().running) return;
 
-      await this.performSimultaneousExchangeRound();
-
+      await this.performRowFight(row);
       if (!this._game().running) return;
 
-      const p2 = this.activeCard('player');
-      const r2 = this.activeCard('rival');
-      if (!p2 && !r2) {
-        this.finishBattle('draw');
-        return;
-      }
-      if (!p2) {
-        this.finishBattle('rival');
-        return;
-      }
-      if (!r2) {
-        this.finishBattle('player');
+      const after = this.winnerFromDecks();
+      if (after) {
+        this.finishBattle(after);
         return;
       }
 
+      const rows = Math.max(this._game().playerDeck.length, this._game().rivalDeck.length, 1);
       this.setGame((s) => {
+        s.fightRow = (row + 1) % rows;
         s.round += 1;
       });
       await this.pace(350);
     }
   }
 
-  private async performSimultaneousExchangeRound(): Promise<void> {
-    const p = this.activeCard('player');
-    const r = this.activeCard('rival');
-    if (!p || !r) return;
+  /**
+   * La fila de frente se golpea. Si un lado no tiene carta viva,
+   * busca la más cercana y las dos se hacen daño.
+   */
+  private async performRowFight(row: number): Promise<void> {
+    const g = this._game();
+    const facing = (card: BattleCard | undefined) => (card && card.currentHp > 0 ? card : null);
+    const p = facing(g.playerDeck[row]);
+    const r = facing(g.rivalDeck[row]);
+    if (p && r) {
+      await this.performSimultaneousExchangeRound(p, r);
+      return;
+    }
+    if (p) {
+      const idx = nearestLivingIndex(g.rivalDeck, row, Math.random);
+      const target = idx == null ? null : g.rivalDeck[idx];
+      if (!target) {
+        this.finishBattle('player');
+        return;
+      }
+      await this.performSimultaneousExchangeRound(p, target);
+      return;
+    }
+    if (r) {
+      const idx = nearestLivingIndex(g.playerDeck, row, Math.random);
+      const target = idx == null ? null : g.playerDeck[idx];
+      if (!target) {
+        this.finishBattle('rival');
+        return;
+      }
+      await this.performSimultaneousExchangeRound(target, r);
+    }
+  }
+
+  private async performSimultaneousExchangeRound(p: BattleCard, r: BattleCard): Promise<void> {
 
     const ex = applySimultaneousExchange(p as StrikeParticipant, r as StrikeParticipant, {
       rng: Math.random,
@@ -530,6 +918,10 @@ export class GameStateService {
         ...g.battleUi,
         playerAttacking: true,
         rivalAttacking: true,
+        playerStrikeUid: p.uid,
+        rivalStrikeUid: r.uid,
+        playerHitUid: p.uid,
+        rivalHitUid: r.uid,
       };
     });
 
@@ -549,18 +941,30 @@ export class GameStateService {
         playerHealPopup: healP > 0 ? healP : null,
         rivalHealPopup: healR > 0 ? healR : null,
       };
+      g.playerDeck = g.playerDeck.map((c) =>
+        c.uid === p.uid ? { ...c, currentHp: p.currentHp } : c,
+      );
+      g.rivalDeck = g.rivalDeck.map((c) =>
+        c.uid === r.uid ? { ...c, currentHp: r.currentHp } : c,
+      );
     });
 
     await this.pace(420);
     this.setGame((g) => {
       g.battleUi = {
         ...g.battleUi,
+        playerAttacking: false,
+        rivalAttacking: false,
         playerTakingHit: false,
         rivalTakingHit: false,
         playerDamagePopup: null,
         rivalDamagePopup: null,
         playerHealPopup: null,
         rivalHealPopup: null,
+        playerStrikeUid: null,
+        rivalStrikeUid: null,
+        playerHitUid: null,
+        rivalHitUid: null,
       };
     });
 
@@ -578,84 +982,44 @@ export class GameStateService {
 
     const playerDead = p.currentHp <= 0;
     const rivalDead = r.currentHp <= 0;
-    if (playerDead && rivalDead) await this.animateDoubleFaint(p, r);
-    else if (playerDead) await this.animateFaint('player', p);
-    else if (rivalDead) await this.animateFaint('rival', r);
+    if (playerDead && rivalDead) await this.noteFaint(p, r);
+    else if (playerDead) await this.noteFaint(p, null);
+    else if (rivalDead) await this.noteFaint(null, r);
   }
 
-  /** Doble K.O.: mismas fases de tiempo que una sola muerte, ambas cartas a la vez. */
-  private async animateDoubleFaint(pCard: BattleCard, rCard: BattleCard): Promise<void> {
-    this.sound.play(SoundCue.BattleDeathDouble);
+  /** La carta se queda en su fila, en gris. No avanza el índice. */
+  private async noteFaint(player: BattleCard | null, rival: BattleCard | null): Promise<void> {
+    if (player && rival) this.sound.play(SoundCue.BattleDeathDouble);
+    else this.sound.play(SoundCue.BattleDeathSingle);
+    if (rival && !player) this.sound.play(SoundCue.BattleRoundWin);
+    if (player && !rival) this.sound.play(SoundCue.BattleRoundLose);
     const isEn = this.i18n.isEn();
+    const fallen = [
+      player ? { card: player, side: 'player' as const } : null,
+      rival ? { card: rival, side: 'rival' as const } : null,
+    ].filter((entry): entry is { card: BattleCard; side: 'player' | 'rival' } => entry != null);
     this.setGame((g) => {
-      g.combatLogEntries.push(
-        { kind: 'html', html: formatCombatFaintLine(pCard, 'player', isEn) },
-        { kind: 'html', html: formatCombatFaintLine(rCard, 'rival', isEn) },
-      );
-      const pushDown = (name: string, nClass: string) =>
+      for (const entry of fallen) {
+        g.combatLogEntries.push({
+          kind: 'html',
+          html: formatCombatFaintLine(entry.card, entry.side, isEn),
+        });
+        const nClass = entry.side === 'player' ? 'player-name' : 'rival-name';
         g.log.push(
           isEn
-            ? `<span class="${nClass}">${name}</span> is down.`
-            : `<span class="${nClass}">${name}</span> ha caído.`,
+            ? `<span class="${nClass}">${entry.card.name}</span> is down.`
+            : `<span class="${nClass}">${entry.card.name}</span> ha caído.`,
         );
-      pushDown(pCard.name, 'player-name');
-      pushDown(rCard.name, 'rival-name');
+      }
     });
     await this.pace(480);
-
-    this.setGame((g) => {
-      g.battleUi = {
-        ...g.battleUi,
-        fainting: [
-          { side: 'player', uid: pCard.uid },
-          { side: 'rival', uid: rCard.uid },
-        ],
-      };
-      g.battleIdx = { p: g.battleIdx.p + 1, r: g.battleIdx.r + 1 };
-    });
-    await this.pace(620);
-    this.setGame((g) => {
-      const uids = [...new Set([...g.battleUi.removedFromArenaUids, pCard.uid, rCard.uid])];
-      g.battleUi = { ...g.battleUi, fainting: [], removedFromArenaUids: uids };
-    });
-  }
-
-  private async animateFaint(side: 'player' | 'rival', card: BattleCard): Promise<void> {
-    this.sound.play(SoundCue.BattleDeathSingle);
-    if (side === 'rival') this.sound.play(SoundCue.BattleRoundWin);
-    else this.sound.play(SoundCue.BattleRoundLose);
-    const isEn = this.i18n.isEn();
-    this.setGame((g) => {
-      g.combatLogEntries.push({
-        kind: 'html',
-        html: formatCombatFaintLine(card, side, isEn),
-      });
-      const nClass = side === 'player' ? 'player-name' : 'rival-name';
-      g.log.push(
-        isEn
-          ? `<span class="${nClass}">${card.name}</span> is down.`
-          : `<span class="${nClass}">${card.name}</span> ha caído.`,
-      );
-    });
-    await this.pace(480);
-
-    this.setGame((g) => {
-      g.battleUi = { ...g.battleUi, fainting: [{ side, uid: card.uid }] };
-      if (side === 'player') g.battleIdx = { ...g.battleIdx, p: g.battleIdx.p + 1 };
-      else g.battleIdx = { ...g.battleIdx, r: g.battleIdx.r + 1 };
-    });
-    await this.pace(620);
-    this.setGame((g) => {
-      const uids = g.battleUi.removedFromArenaUids.includes(card.uid)
-        ? g.battleUi.removedFromArenaUids
-        : [...g.battleUi.removedFromArenaUids, card.uid];
-      g.battleUi = { ...g.battleUi, fainting: [], removedFromArenaUids: uids };
-    });
   }
 
   private finishBattle(winner: BattleWinner): void {
     if (winner === 'player') this.sound.play(SoundCue.BattleMatchWin);
     else if (winner === 'rival') this.sound.play(SoundCue.BattleMatchLose);
+    this.battleLoopStarted = false;
+    this.pendingBattleResume = false;
     this.setGame((g) => {
       g.running = false;
       g.endedReason = winner;
@@ -766,6 +1130,7 @@ export class GameStateService {
     });
 
     this.lastResult.set(result);
+    this.persistSession(this._game());
     void this.router.navigate(['/result']);
   }
 

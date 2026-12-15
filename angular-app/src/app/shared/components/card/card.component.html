@@ -24,14 +24,13 @@
       <img
         class="card-border"
         [src]="cardBorderSrc()"
-        width="263"
-        height="351"
+        width="1600"
+        height="1200"
         alt=""
         draggable="false"
         loading="lazy"
         decoding="async"
       />
-      <div class="card-level" title="Nivel">{{ card().level || 1 }}</div>
       @if (statPopoverEnabled()) {
         <button
           type="button"
@@ -47,7 +46,21 @@
       }
       <div class="stats">
         <div class="stat atk"><span class="ico">⚔️</span><span class="val-atk">{{ card().atk }}</span></div>
-        <div class="stat hp"><span class="ico">❤️</span><span class="val-hp">{{ displayStatHp() }}</span></div>
+        <div class="stat hp">
+          @if (hpFraction()) {
+            <span class="hp-fraction">
+              <span
+                class="hp-fraction__fill"
+                [style.width.%]="hpPct()"
+                [style.background]="hpFillStyle()"
+              ></span>
+              <span class="hp-fraction__label">{{ currentHp() }}</span>
+            </span>
+          } @else {
+            <span class="ico">❤️</span>
+            <span class="val-hp">{{ displayStatHp() }}</span>
+          }
+        </div>
       </div>
     </div>
     @let pop = damagePopup();
@@ -68,7 +81,7 @@
         }
       </div>
     }
-    @if (hpBarVisible()) {
+    @if (hpBarVisible() && !hpFraction()) {
       <div class="card-hpbar" aria-hidden="true">
         <div
           class="card-hpbar__fill"
