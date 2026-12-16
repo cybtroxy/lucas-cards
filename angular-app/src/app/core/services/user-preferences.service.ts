@@ -13,7 +13,7 @@ export interface BattleUiPreferences {
 
 const DEFAULT_BATTLE_UI: BattleUiPreferences = {
   combatZoom: DEFAULT_COMBAT_ZOOM,
-  battleSpeed: 1,
+  battleSpeed: 2,
   battleAuto: false,
 };
 

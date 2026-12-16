@@ -6,6 +6,8 @@ export interface Card {
   id: string;
   name: string;
   type: string;
+  /** Rol de juego (archer, mage, tank, …) desde catálogo v9. */
+  class: string;
   level: number;
   rarity: CardRarity;
   /** Peso relativo en sorteos ponderados (p. ej. variando entre las cinco rarezas). */

@@ -138,7 +138,7 @@ function createInitialState(): GameState {
     battleIdx: { p: 0, r: 0 },
     fightRow: 0,
     round: 1,
-    speed: 1,
+    speed: 2,
     auto: false,
     paused: false,
     running: false,
@@ -724,9 +724,10 @@ export class GameStateService {
   togglePause(): void {
     if (this._game().paused) {
       const wasAuto = this._game().auto;
+      const manualSpeed = this.userPrefs.battleUi().battleSpeed;
       this.setGame((s) => {
         s.paused = false;
-        s.speed = wasAuto ? 3 : 1;
+        s.speed = wasAuto ? 3 : manualSpeed;
       });
     } else {
       this.setGame((s) => {
@@ -743,7 +744,7 @@ export class GameStateService {
         g.speed = 3;
         g.paused = false;
       } else {
-        g.speed = 1;
+        g.speed = this.userPrefs.battleUi().battleSpeed;
       }
     });
     const g = this._game();

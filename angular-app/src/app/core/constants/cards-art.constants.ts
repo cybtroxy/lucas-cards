@@ -18,16 +18,16 @@ export function cardsArtFolderForLevel(level: number): string {
 }
 
 /**
- * Ruta del arte que usa el juego.
- * `art_url` es el nombre base; en pantalla se pide la copia `sm_` (300×225).
+ * Ruta del arte que usa el juego (300×225 en `cards-art-h/sm/sm_*.png`).
+ * `art_url` = nombre de archivo del arte grande, p. ej. `c1_01-aria.png` (sin prefijo sm_/lg_).
  */
 export function cardsArtImageSrc(
-  level: number,
+  _level: number,
   artUrl: string | undefined | null,
 ): string | null {
   const file = (artUrl ?? '').trim().replace(/^(?:sm_|lg_)/, '');
   if (!file) return null;
-  return `${CARDS_ART_BASE_PATH}/${cardsArtFolderForLevel(level)}/sm_${file}`;
+  return `${CARDS_ART_BASE_PATH}/sm/sm_${file}`;
 }
 
 /** Marco 4:3 con centro transparente, por nivel: `border/border-{1..5}.png`. */

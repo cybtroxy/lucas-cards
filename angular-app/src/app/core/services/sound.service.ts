@@ -459,7 +459,7 @@ export class SoundService {
     } catch {
       /* ignore */
     }
-    return true;
+    return false;
   }
 
   private readStoredVolume(): number {

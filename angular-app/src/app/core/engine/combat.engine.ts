@@ -8,19 +8,14 @@ import type {
   StrikeEffectiveness,
 } from '../models/combat-detail.model';
 
+/** Ventajas v9: fuego>naturaleza>agua>fuego; luz>físico>rayo>luz */
 export const TYPE_ADV: Record<string, string[]> = {
   fire: ['nature'],
-  water: ['fire'],
   nature: ['water'],
-  energy: ['water', 'metal'],
-  metal: ['air', 'alien'],
-  air: ['earth'],
-  earth: ['energy'],
-  light: ['darkness'],
-  darkness: ['spirit'],
-  spirit: ['light', 'alien'],
-  alien: ['light'],
-  love: ['darkness'],
+  water: ['fire'],
+  light: ['physical'],
+  physical: ['lightning'],
+  lightning: ['light'],
 };
 
 export function getTypeMultiplier(attackerType: string, defenderType: string): number {
