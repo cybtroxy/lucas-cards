@@ -44,43 +44,76 @@
           <img [src]="statsLupaSrc" alt="" width="32" height="32" draggable="false" />
         </button>
       }
-      <div class="stats">
-        <div class="stat atk"><span class="ico">⚔️</span><span class="val-atk">{{ card().atk }}</span></div>
+      <div class="stats" [class.stats--hp-ui]="hpFraction()">
+        @if (!hpFraction()) {
+          <div class="stat atk"><span class="ico">⚔️</span><span class="val-atk">{{ card().atk }}</span></div>
+        }
         <div class="stat hp">
           @if (hpFraction()) {
-            <span class="hp-fraction">
-              <span
-                class="hp-fraction__fill"
-                [style.width.%]="hpPct()"
-                [style.background]="hpFillStyle()"
-              ></span>
-              <span class="hp-fraction__label">{{ currentHp() }}</span>
-            </span>
+            <div
+              class="hp-bar-ui"
+              [attr.aria-label]="'Puntos de vida ' + currentHp() + ' de ' + card().hp"
+            >
+              <div class="hp-bar-ui__track">
+                <img
+                  class="hp-bar-ui__icon"
+                  [src]="hpBarAssets.icon"
+                  alt=""
+                  [attr.width]="hpBarMetrics.iconWidth"
+                  [attr.height]="hpBarMetrics.height"
+                  draggable="false"
+                />
+                <div class="hp-bar-ui__rail">
+                  <div class="hp-bar-ui__mid">
+                    <div
+                      class="hp-bar-ui__bg"
+                      [style.background-image]="'url(' + hpBarAssets.bg + ')'"
+                      aria-hidden="true"
+                    ></div>
+                    <div class="hp-bar-ui__fill-clip" [style.width.%]="hpPct()">
+                      <div
+                        class="hp-bar-ui__fill"
+                        [style.background-image]="'url(' + hpBarFillSrc() + ')'"
+                        aria-hidden="true"
+                      ></div>
+                    </div>
+                  </div>
+                  <img
+                    class="hp-bar-ui__cap"
+                    [src]="hpBarAssets.cap"
+                    alt=""
+                    [attr.width]="hpBarMetrics.capWidth"
+                    [attr.height]="hpBarMetrics.height"
+                    draggable="false"
+                  />
+                  <span class="hp-bar-ui__value" aria-hidden="true">{{ currentHp() }} / {{ card().hp }}</span>
+                </div>
+              </div>
+            </div>
           } @else {
             <span class="ico">❤️</span>
             <span class="val-hp">{{ displayStatHp() }}</span>
           }
+          @if (hitFloats().length > 0) {
+            <div class="hit-popups" aria-hidden="true">
+              @for (hit of hitFloats(); track hit.id) {
+                @if (hit.kind === 'damage') {
+                  <div
+                    class="hit-popup hit-popup--damage"
+                    [class.super]="hit.label === 'super'"
+                    [class.weak]="hit.label === 'weak'"
+                  >
+                    -{{ hit.dmg }}
+                  </div>
+                } @else {
+                  <div class="hit-popup hit-popup--heal">+{{ hit.dmg }}</div>
+                }
+              }
+            </div>
+          }
         </div>
       </div>
     </div>
-    @let pop = damagePopup();
-    @let heal = healPopup();
-    @if ((pop && pop.dmg > 0) || (heal != null && heal > 0)) {
-      <div class="hit-popups" aria-hidden="true">
-        @if (pop && pop.dmg > 0) {
-          <div
-            class="hit-popup hit-popup--damage"
-            [class.super]="pop.label === 'super'"
-            [class.weak]="pop.label === 'weak'"
-          >
-            -{{ pop.dmg }}
-          </div>
-        }
-        @if (heal != null && heal > 0) {
-          <div class="hit-popup hit-popup--heal">+{{ heal }}</div>
-        }
-      </div>
-    }
     @if (hpBarVisible() && !hpFraction()) {
       <div class="card-hpbar" aria-hidden="true">
         <div

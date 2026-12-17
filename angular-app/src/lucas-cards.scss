@@ -35,6 +35,12 @@
   --lucas-select-placeholder-border: 2px dashed rgba(148, 163, 184, 0.28);
   --lucas-select-placeholder-bg: rgba(15, 23, 42, 0.28);
 
+  /* Retrato móvil fluido hasta 820px; en pantallas anchas el juego queda centrado. */
+  --lucas-stage-max: 820px;
+  --lucas-stage-width: min(100vw, var(--lucas-stage-max));
+  --lucas-stage-gutter: max(0px, calc((100vw - var(--lucas-stage-width)) / 2));
+  --lucas-stage-center-x: calc(var(--lucas-stage-gutter) + var(--lucas-stage-width) / 2);
+
   /* Fondos por tipo elemental (`type` en datos; combate en combat.engine TYPE_ADV) */
   --t-fire: linear-gradient(135deg, #fb923c, #9a3412);
   --t-water: linear-gradient(135deg, #22d3ee, #0e7490);
@@ -96,7 +102,8 @@ app-root {
   flex-direction: column;
   min-height: 0;
   width: 100%;
-  max-width: 100%;
+  max-width: var(--lucas-stage-max);
+  margin-inline: auto;
   min-width: 0;
   overflow-x: hidden;
   overflow-y: visible;
@@ -345,8 +352,10 @@ app-result-page {
    para no tapar el contenido con capas de apilamiento del viewport. */
 #screen-select .bg-landscape {
   position: fixed;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  bottom: 0;
+  left: var(--lucas-stage-gutter);
+  width: var(--lucas-stage-width);
   min-height: 100dvh;
   min-height: -webkit-fill-available;
   background: radial-gradient(ellipse 90% 42% at 50% 0%, #18244a 0%, #070d22 58%);
@@ -703,6 +712,10 @@ app-result-page {
   display: block;
   pointer-events: none;
 }
+/* El rival usa el mismo arte; solo la ilustración mira hacia el jugador. */
+.card.rival img.card-art {
+  transform: scaleX(-1);
+}
 .card .card-art--placeholder {
   position: absolute;
   inset: 0;
@@ -741,7 +754,7 @@ app-result-page {
 .card .stats .stat { display: flex; align-items: center; gap: 4px; }
 .card .stats .ico { font-size: 14px; }
 .card .stats .atk { color: #fff; }
-.card .stats .hp  { color: #fff; }
+.card .stats .hp  { position: relative; overflow: visible; color: #fff; }
 
 /* Barra de PV en batalla: encima del contenido de la carta, 80% del ancho, píldora. */
 .card .card-hpbar {
@@ -924,17 +937,18 @@ app-card {
   100% { filter: brightness(1); }
 }
 
-/* Daño y curación: mismo movimiento hacia arriba; encima del marco de la carta. */
+/* Daño y curación: nacen en la barra de vida y suben. */
 .hit-popups {
   position: absolute;
-  top: 0;
-  left: 6px;
-  right: 6px;
-  transform: translateY(calc(-100% + 5px));
+  left: 50%;
+  top: 50%;
+  right: auto;
+  width: max-content;
+  transform: translate(-50%, -50%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 2px;
   pointer-events: none;
   z-index: 10;
 }
@@ -947,30 +961,27 @@ app-card {
   pointer-events: none;
 }
 .hit-popup--damage {
-  animation: hit-popup-rise 0.95s ease forwards;
-  color: #fecaca;
+  animation: hit-popup-rise 0.12s ease-out forwards;
+  color: #fff;
   text-shadow:
-    0 0 8px rgba(0, 0, 0, 0.9),
-    0 2px 0 #991b1b,
-    0 3px 0 #7f1d1d;
+    0 1px 0 #000,
+    0 2px 3px rgba(0, 0, 0, 0.95);
 }
 .hit-popup--damage.super {
-  color: #fca5a5;
+  color: #fff;
   text-shadow:
-    0 0 12px rgba(249, 115, 22, 0.75),
-    0 2px 0 #b91c1c,
-    0 3px 0 #7f1d1d;
+    0 1px 0 #000,
+    0 2px 3px rgba(0, 0, 0, 0.95);
 }
 .hit-popup--damage.weak {
-  color: #f87171;
+  color: #fff;
   font-size: 22px;
   text-shadow:
-    0 0 8px rgba(0, 0, 0, 0.85),
-    0 2px 0 #9f1239,
-    0 3px 0 #881337;
+    0 1px 0 #000,
+    0 2px 3px rgba(0, 0, 0, 0.95);
 }
 .hit-popup--heal {
-  animation: hit-popup-rise 0.95s ease forwards;
+  animation: hit-popup-rise 0.12s ease-out forwards;
   color: #86efac;
   text-shadow:
     0 0 8px rgba(0, 0, 0, 0.85),
@@ -980,16 +991,24 @@ app-card {
 @keyframes hit-popup-rise {
   0% {
     opacity: 0;
-    transform: translateY(8px) scale(0.78);
-  }
-  16% {
-    opacity: 1;
-    transform: translateY(0) scale(1.06);
+    transform: translateY(0.2em) scale(0.82);
   }
   100% {
-    opacity: 0;
-    transform: translateY(-52px) scale(1);
+    opacity: 1;
+    transform: translateY(-0.55em) scale(1);
   }
+}
+
+/* Pausa: congela animaciones de combate y transiciones de PV (el loop de juego ya espera en pace()). */
+#screen-battle.is-paused .card,
+#screen-battle.is-paused .hit-popup,
+#screen-battle.is-paused .side app-card:has(.card.vanishing) {
+  animation-play-state: paused !important;
+  transition-play-state: paused;
+}
+#screen-battle.is-paused .hp-fraction__fill,
+#screen-battle.is-paused .hp-bar-ui__fill-clip {
+  transition-play-state: paused;
 }
 
 /* ===== Pantalla Batalla ===== */
@@ -1188,7 +1207,10 @@ app-card {
 /* Registro detallado de combate (monoespaciado, flotante / minimizado / modal) */
 .combat-log-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: var(--lucas-stage-gutter);
+  width: var(--lucas-stage-width);
   z-index: 40;
   background: rgba(0, 0, 0, 0.9);
   cursor: pointer;
@@ -1277,14 +1299,14 @@ app-card {
 }
 .combat-event-panel.is-modal {
   position: fixed;
-  left: 50%;
+  left: var(--lucas-stage-center-x);
   top: 50%;
   transform: translate(-50%, -50%);
   right: auto;
   bottom: auto;
   max-height: min(78vh, 720px);
-  width: min(92vw, 640px);
-  max-width: min(92vw, 640px);
+  width: min(calc(var(--lucas-stage-width) * 0.92), 640px);
+  max-width: min(calc(var(--lucas-stage-width) * 0.92), 640px);
   z-index: 50;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
 }
@@ -1586,7 +1608,10 @@ app-card {
 /* Modal: ver registro desde resultado (mismo estilo monoespaciado que en batalla) */
 .result-combat-log-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: var(--lucas-stage-gutter);
+  width: var(--lucas-stage-width);
   z-index: 200;
   background: rgba(0, 0, 0, 0.9);
   cursor: pointer;
@@ -1596,11 +1621,11 @@ app-card {
 }
 .result-combat-log-dialog {
   position: fixed;
-  left: 50%;
+  left: var(--lucas-stage-center-x);
   top: 50%;
   transform: translate(-50%, -50%);
   z-index: 210;
-  width: min(94vw, 640px);
+  width: min(calc(var(--lucas-stage-width) * 0.94), 640px);
   max-height: min(85vh, 720px);
   display: flex;
   flex-direction: column;

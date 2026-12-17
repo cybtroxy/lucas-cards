@@ -82,6 +82,12 @@ export class BattlePageComponent {
     return c.currentHp <= 0;
   }
 
+  /** ×2 → 1 s, ×10 → 0,2 s. No retrasa el siguiente ataque. */
+  popupHoldMs(): number {
+    const speed = this.game().speed;
+    return speed > 0 ? Math.round(2000 / speed) : 1000;
+  }
+
   /** Encoge el escenario solo si las columnas no caben entre la placa y los botones. */
   private fitStage(): void {
     const stage = this.stageRef()?.nativeElement;

@@ -5,8 +5,8 @@
 .series-progress-outer {
   position: fixed;
   top: 0;
-  left: 0;
-  right: 0;
+  left: var(--lucas-stage-gutter);
+  width: var(--lucas-stage-width);
   z-index: 1000;
   pointer-events: none;
 }
@@ -71,14 +71,6 @@
   text-align: center;
 }
 
-.series-progress__endcap {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  flex-shrink: 0;
-  gap: 6px;
-}
-
 .series-progress__bar-host {
   flex: 1 1 auto;
   position: relative;
@@ -111,66 +103,8 @@
   transition: width 0.35s ease;
 }
 
-.series-progress__strikes {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  pointer-events: none;
-}
-
-.series-progress__strike-chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  box-sizing: border-box;
-  border: 2px solid rgba(100, 116, 139, 0.42);
-  background: rgba(15, 23, 42, 0.55);
-  box-shadow:
-    inset 0 2px 4px rgba(255, 255, 255, 0.06),
-    inset 0 -2px 5px rgba(0, 0, 0, 0.35);
-  transition:
-    border-color 0.25s ease,
-    background 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.series-progress__strike-chip--on {
-  border-color: rgba(252, 165, 165, 0.75);
-  background: linear-gradient(160deg, #dc2626, #7f1d1d);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 0 12px rgba(239, 68, 68, 0.55);
-}
-
-.series-progress__strike {
-  font-size: 17px;
-  font-weight: 900;
-  line-height: 1;
-  color: rgba(71, 85, 105, 0.55);
-  text-shadow: none;
-  transition: color 0.25s ease;
-}
-
-.series-progress__strike-chip--on .series-progress__strike {
-  color: #fef2f2;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .series-progress__bar-fill {
-    transition: none;
-  }
-
-  .series-progress__strike-chip {
-    transition: none;
-  }
-
-  .series-progress__strike {
     transition: none;
   }
 }

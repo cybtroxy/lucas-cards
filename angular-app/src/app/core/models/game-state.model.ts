@@ -39,12 +39,9 @@ export interface GameState {
 
   /** Victorias de partida (duelo) del jugador en la serie actual. */
   seriesWinsP: number;
-  /**
-   * Derrotas de partida del jugador (victorias de partida del rival).
-   * No aumenta con empates de partida. Si llega a `SERIES_PARTIDA_LOSSES_TO_ELIMINATE`, el rival gana la serie.
-   */
+  /** Ya no elimina la serie. Se conserva para sesiones antiguas. */
   seriesWinsR: number;
-  /** Partidas de serie ya jugadas (incluye empates). */
+  /** Partidas avanzadas de la serie. Solo una victoria suma. */
   gamesInSeries: number;
 
   coinsForPlayer: number;
@@ -61,7 +58,12 @@ export interface GameState {
 
   /** Mazo guardado al iniciar la última partida (reconstruye huecos al volver a selección). */
   lastPartidaDeckSlots: PersistedDeckSlot[];
-  /** Resultado de cada partida de la serie actual (orden cronológico): victoria jugador, rival o empate. */
+  /**
+   * Mazo del rival de la batalla actual, en el orden en que pelea.
+   * Si el jugador no avanza, la revancha usa esta lista tal cual.
+   */
+  lockedRivalDeck: PersistedDeckSlot[];
+  /** Victorias de la serie, en orden. Una derrota o un empate no se anotan. */
   seriesPartidaOutcomes: BattleWinner[];
 
   combatCardZoom: 1 | 2 | 3;
@@ -92,6 +94,11 @@ export interface BattleUiPhase {
   rivalHitUid: string | null;
   playerDamagePopup: { dmg: number; label: TypeEffLabel } | null;
   rivalDamagePopup: { dmg: number; label: TypeEffLabel } | null;
+  /** Carta que sigue mostrando el número, aunque el asalto ya haya seguido. */
+  playerPopupUid: string | null;
+  rivalPopupUid: string | null;
+  /** Cambia solo cuando hay un golpe nuevo. El clonado del estado no lo incrementa. */
+  hitPopupSerial: number;
   /** Curación del jugador / rival en el asalto (robo vida, habilidad heal), mismo instante que el golpe. */
   playerHealPopup: number | null;
   rivalHealPopup: number | null;

@@ -32,11 +32,15 @@ function readBattleUi(): BattleUiPreferences {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return { ...DEFAULT_BATTLE_UI };
     const o = JSON.parse(raw) as Partial<BattleUiPreferences>;
-    return {
+    // «Resolver resto» llegaba a guardar AUTO y ×3. Esa velocidad solo vive en la partida en curso.
+    const hadQuickResolve = Boolean(o.battleAuto);
+    const prefs: BattleUiPreferences = {
       combatZoom: clampZoom(Number(o.combatZoom)),
-      battleSpeed: clampSpeed(Number(o.battleSpeed)),
-      battleAuto: Boolean(o.battleAuto),
+      battleSpeed: hadQuickResolve ? DEFAULT_BATTLE_UI.battleSpeed : clampSpeed(Number(o.battleSpeed)),
+      battleAuto: false,
     };
+    if (hadQuickResolve) writeBattleUi(prefs);
+    return prefs;
   } catch {
     return { ...DEFAULT_BATTLE_UI };
   }

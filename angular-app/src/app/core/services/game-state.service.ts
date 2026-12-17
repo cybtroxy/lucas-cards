@@ -10,7 +10,7 @@ import type {
   CombatLogViewMode,
   GameState,
 } from '../models/game-state.model';
-import type { DeckSlot, FilledDeckSlot, PersistedDeckSlot } from '../models/deck-slot.model';
+import type { DeckSlot, PersistedDeckSlot } from '../models/deck-slot.model';
 import {
   isEmptyDeckSlot,
   isFilledDeckSlot,
@@ -45,7 +45,6 @@ import {
   rivalShopBudgetForPartida,
   SHOP_REFRESH_COST,
   stackStatsFromCopies,
-  SERIES_PARTIDA_LOSSES_TO_ELIMINATE,
   SERIES_PARTIDA_WINS_TO_CLINCH,
 } from '../engine/game-rules';
 import { simulateRivalDeckSelection } from '../engine/rival-deck-selection';
@@ -62,6 +61,9 @@ function createBattleUi(): GameState['battleUi'] {
     rivalDamagePopup: null,
     playerHealPopup: null,
     rivalHealPopup: null,
+    playerPopupUid: null,
+    rivalPopupUid: null,
+    hitPopupSerial: 0,
     playerStrikeUid: null,
     rivalStrikeUid: null,
     playerHitUid: null,
@@ -121,6 +123,7 @@ interface GameSessionSnapshot {
   seriesWinsR: number;
   gamesInSeries: number;
   lastPartidaDeckSlots: PersistedDeckSlot[];
+  lockedRivalDeck: PersistedDeckSlot[];
   seriesPartidaOutcomes: BattleWinner[];
   playerTrophy: number;
   rivalTrophy: number;
@@ -157,6 +160,7 @@ function createInitialState(): GameState {
     playerTrophy: 0,
     rivalTrophy: 0,
     lastPartidaDeckSlots: [],
+    lockedRivalDeck: [],
     seriesPartidaOutcomes: [],
     combatCardZoom: DEFAULT_COMBAT_ZOOM,
     combatLogView: 'min',
@@ -187,6 +191,18 @@ function writeGameSession(raw: string): void {
 
 function sessionNum(value: unknown, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+}
+
+function sessionPersistedSlots(value: unknown): PersistedDeckSlot[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter(
+    (slot): slot is PersistedDeckSlot =>
+      !!slot &&
+      typeof slot === 'object' &&
+      typeof (slot as PersistedDeckSlot).id === 'string' &&
+      Number.isFinite((slot as PersistedDeckSlot).copies) &&
+      (slot as PersistedDeckSlot).copies >= 1,
+  );
 }
 
 function isDeckSlot(value: unknown): value is DeckSlot {
@@ -283,7 +299,8 @@ function sessionResult(value: unknown): BattleResultSnapshot | null {
 
 function battleSpeed(value: unknown, paused: boolean): number {
   if (paused) return 0;
-  return value === 2 || value === 3 || value === 5 ? value : 1;
+  if (value === 1 || value === 2 || value === 3 || value === 5 || value === 10) return value;
+  return 2;
 }
 
 function battleSnapshot(g: GameState): PersistedBattle | null {
@@ -325,6 +342,7 @@ function snapshotFromState(g: GameState): GameSessionSnapshot {
     seriesWinsR: g.seriesWinsR,
     gamesInSeries: g.gamesInSeries,
     lastPartidaDeckSlots: g.lastPartidaDeckSlots,
+    lockedRivalDeck: g.lockedRivalDeck,
     seriesPartidaOutcomes: g.seriesPartidaOutcomes,
     playerTrophy: g.playerTrophy,
     rivalTrophy: g.rivalTrophy,
@@ -346,6 +364,8 @@ export class GameStateService {
   /** La pelea guardada sigue en curso: la pantalla de batalla vuelve a arrancar el bucle. */
   private pendingBattleResume = false;
   private battleLoopStarted = false;
+  /** Sube en cada golpe para que un número viejo no borre el siguiente. */
+  private hitPopupEpoch = 0;
   private restoredLastResult: BattleResultSnapshot | null = null;
 
   /** Estado único del juego (signal + observable equivalente a BehaviorSubject). */
@@ -416,11 +436,8 @@ export class GameStateService {
       base.seriesWinsP = sessionNum(saved.seriesWinsP, 0);
       base.seriesWinsR = sessionNum(saved.seriesWinsR, 0);
       base.gamesInSeries = sessionNum(saved.gamesInSeries, 0);
-      base.lastPartidaDeckSlots = Array.isArray(saved.lastPartidaDeckSlots)
-        ? saved.lastPartidaDeckSlots.filter(
-            (slot) => slot && typeof slot.id === 'string' && Number.isFinite(slot.copies) && slot.copies >= 1,
-          )
-        : [];
+      base.lastPartidaDeckSlots = sessionPersistedSlots(saved.lastPartidaDeckSlots);
+      base.lockedRivalDeck = sessionPersistedSlots(saved.lockedRivalDeck);
       base.seriesPartidaOutcomes = Array.isArray(saved.seriesPartidaOutcomes)
         ? saved.seriesPartidaOutcomes.filter(
             (outcome): outcome is BattleWinner =>
@@ -635,7 +652,7 @@ export class GameStateService {
     };
   }
 
-  private instantiateFromSlot(slot: FilledDeckSlot): BattleCard {
+  private instantiateFromSlot(slot: PersistedDeckSlot): BattleCard {
     const base = this.catalog.findById(slot.id)!;
     const st = stackStatsFromCopies(slot.copies, base.hp, base.atk);
     return {
@@ -661,17 +678,26 @@ export class GameStateService {
       const filledSlots = g.deckSlots.filter(isFilledDeckSlot);
       g.lastPartidaDeckSlots = filledSlots.map(({ id, copies }) => ({ id, copies }));
       g.playerDeck = filledSlots.map((slot) => this.instantiateFromSlot(slot));
-      const partidaN = Math.max(1, g.gamesInSeries + 1);
-      const rivalSel = simulateRivalDeckSelection({
-        rivalCoinBudget: g.rivalCoinsStart,
-        partidaNumber: partidaN,
-        catalog: this.catalog.cards,
-        rng: Math.random,
-      });
-      g.rivalDeck = orderColumnAgainstOpponent(
-        rivalSel.deckSlots.map((slot) => this.instantiateFromSlot(slot)),
-        g.playerDeck,
-      );
+      const locked = g.lockedRivalDeck.filter((slot) => slot.copies >= 1);
+      if (locked.length >= MIN_DECK) {
+        g.rivalDeck = locked.map((slot) => this.instantiateFromSlot(slot));
+      } else {
+        const partidaN = Math.max(1, g.gamesInSeries + 1);
+        const rivalSel = simulateRivalDeckSelection({
+          rivalCoinBudget: g.rivalCoinsStart,
+          partidaNumber: partidaN,
+          catalog: this.catalog.cards,
+          rng: Math.random,
+        });
+        g.rivalDeck = orderColumnAgainstOpponent(
+          rivalSel.deckSlots.map((slot) => this.instantiateFromSlot(slot)),
+          g.playerDeck,
+        );
+        g.lockedRivalDeck = g.rivalDeck.map((card) => ({
+          id: card.id,
+          copies: Math.max(1, card.stackCopies ?? 1),
+        }));
+      }
       g.spentR = g.rivalDeck.reduce((s, c) => s + (Number(c.level) || 0), 0);
       g.battleIdx = { p: 0, r: 0 };
       g.fightRow = 0;
@@ -685,15 +711,9 @@ export class GameStateService {
       g.combatLogView = 'min';
       const bui = this.userPrefs.battleUi();
       g.combatCardZoom = bui.combatZoom;
-      if (bui.battleAuto) {
-        g.auto = true;
-        g.speed = 3;
-        g.paused = false;
-      } else {
-        g.auto = false;
-        g.speed = bui.battleSpeed;
-        g.paused = false;
-      }
+      g.auto = false;
+      g.speed = bui.battleSpeed;
+      g.paused = false;
       const isEn = this.i18n.isEn();
       g.combatLogEntries.push({
         kind: 'html',
@@ -727,7 +747,7 @@ export class GameStateService {
       const manualSpeed = this.userPrefs.battleUi().battleSpeed;
       this.setGame((s) => {
         s.paused = false;
-        s.speed = wasAuto ? 3 : manualSpeed;
+        s.speed = wasAuto ? 10 : manualSpeed;
       });
     } else {
       this.setGame((s) => {
@@ -769,13 +789,13 @@ export class GameStateService {
     });
   }
 
+  /** Adelanta el resto de esta partida a ×10. La velocidad guardada sigue siendo la del menú (×2 por defecto). */
   endBattleQuick(): void {
     this.setGame((g) => {
       g.auto = true;
       g.paused = false;
-      g.speed = 3;
+      g.speed = 10;
     });
-    this.userPrefs.patchBattleUi({ battleAuto: true, battleSpeed: 3 });
   }
 
   private speedToMs(base: number): number {
@@ -794,6 +814,40 @@ export class GameStateService {
     }
     if (!this._game().running) return;
     await this.wait(this.speedToMs(baseMs));
+  }
+
+  /** El número sigue visible (×2 → 1 s, ×10 → 0,2 s) mientras el asalto continúa. */
+  private holdHitPopups(): void {
+    const epoch = ++this.hitPopupEpoch;
+    void this.clearHitPopupsWhenDue(epoch);
+  }
+
+  private async clearHitPopupsWhenDue(epoch: number): Promise<void> {
+    let left = 2000;
+    while (left > 0) {
+      if (epoch !== this.hitPopupEpoch) return;
+      if (!this._game().running) break;
+      if (this._game().paused || this._game().speed <= 0) {
+        await this.wait(80);
+        continue;
+      }
+      const speed = this._game().speed;
+      await this.wait(40);
+      if (epoch !== this.hitPopupEpoch) return;
+      left -= 40 * speed;
+    }
+    if (epoch !== this.hitPopupEpoch) return;
+    this.setGame((g) => {
+      g.battleUi = {
+        ...g.battleUi,
+        playerDamagePopup: null,
+        rivalDamagePopup: null,
+        playerHealPopup: null,
+        rivalHealPopup: null,
+        playerPopupUid: null,
+        rivalPopupUid: null,
+      };
+    });
   }
 
   private winnerFromDecks(): BattleWinner | null {
@@ -941,6 +995,9 @@ export class GameStateService {
         rivalDamagePopup: { dmg: ex.damageToRival, label: ex.effPlayerAttack.label },
         playerHealPopup: healP > 0 ? healP : null,
         rivalHealPopup: healR > 0 ? healR : null,
+        playerPopupUid: p.uid,
+        rivalPopupUid: r.uid,
+        hitPopupSerial: g.battleUi.hitPopupSerial + 1,
       };
       g.playerDeck = g.playerDeck.map((c) =>
         c.uid === p.uid ? { ...c, currentHp: p.currentHp } : c,
@@ -950,6 +1007,8 @@ export class GameStateService {
       );
     });
 
+    // El número sigue en la carta (×2 → 1 s, ×10 → 0,2 s) sin frenar el siguiente golpe.
+    this.holdHitPopups();
     await this.pace(420);
     this.setGame((g) => {
       g.battleUi = {
@@ -958,10 +1017,6 @@ export class GameStateService {
         rivalAttacking: false,
         playerTakingHit: false,
         rivalTakingHit: false,
-        playerDamagePopup: null,
-        rivalDamagePopup: null,
-        playerHealPopup: null,
-        rivalHealPopup: null,
         playerStrikeUid: null,
         rivalStrikeUid: null,
         playerHitUid: null,
@@ -1031,11 +1086,9 @@ export class GameStateService {
 
   private showResult(winner: BattleWinner): void {
     const snap = structuredClone(this._game()) as GameState;
-    let gamesInSeries = snap.gamesInSeries + 1;
-    let seriesWinsP = snap.seriesWinsP;
-    let seriesWinsR = snap.seriesWinsR;
-    if (winner === 'player') seriesWinsP += 1;
-    else if (winner === 'rival') seriesWinsR += 1;
+    const stayed = winner !== 'player';
+    const gamesInSeries = stayed ? snap.gamesInSeries : snap.gamesInSeries + 1;
+    const seriesWinsP = winner === 'player' ? snap.seriesWinsP + 1 : snap.seriesWinsP;
 
     const coins = applyCoinsAfterGame({
       playerCoinsStart: snap.playerCoinsStart,
@@ -1047,14 +1100,12 @@ export class GameStateService {
     const glory = awardGloryAfterPartida({
       winner,
       seriesWinsP,
-      seriesWinsR,
     });
 
-    const seriesOver =
-      seriesWinsP >= SERIES_PARTIDA_WINS_TO_CLINCH ||
-      seriesWinsR >= SERIES_PARTIDA_LOSSES_TO_ELIMINATE;
+    const seriesOver = seriesWinsP >= SERIES_PARTIDA_WINS_TO_CLINCH;
     const isDraw = winner === 'draw';
     const isWin = winner === 'player';
+    const isEn = this.i18n.isEn();
 
     const formatTrophy = (n: number) => Math.max(0, Math.floor(n)).toLocaleString('es-ES');
     const newPlayerTrophy = snap.playerTrophy + glory.gainedP;
@@ -1065,28 +1116,32 @@ export class GameStateService {
     let subtitle = '';
     if (isDraw) {
       emoji = '🤝';
-      title = 'Empate en la partida';
-      subtitle = `Ninguno suma victoria en la serie; el empate no cuenta como derrota. Pasáis a la siguiente partida. Monedas: arrastre + ${3 * SHOP_REFRESH_COST} 💰 (3× refresco fijo ${SHOP_REFRESH_COST}), sin extra por empate. Total tú: ${ensured.coinsForPlayer}. Gloria +${glory.gainedP}.`;
+      title = isEn ? 'Match draw' : 'Empate en la partida';
+      subtitle = isEn
+        ? `A draw does not advance. The rival keeps the same cards, in the same order. Change yours and try this battle again. +${glory.gainedP} glory (total ${formatTrophy(newPlayerTrophy)}).`
+        : `Un empate no avanza. El rival conserva las mismas cartas, en el mismo orden. Cambia las tuyas y repite esta batalla. +${glory.gainedP} gloria (acum. ${formatTrophy(newPlayerTrophy)}).`;
     } else if (isWin) {
       emoji = '🏆';
-      title = '¡Ganaste la partida!';
-      subtitle = `Tus cartas dominaron la ronda. +${glory.gainedP} gloria (acum. ${formatTrophy(newPlayerTrophy)}).`;
+      title = isEn ? 'You won the match!' : '¡Ganaste la partida!';
+      subtitle = isEn
+        ? `Your cards took the round. +${glory.gainedP} glory (total ${formatTrophy(newPlayerTrophy)}).`
+        : `Tus cartas dominaron la ronda. +${glory.gainedP} gloria (acum. ${formatTrophy(newPlayerTrophy)}).`;
     } else {
-      emoji = '💀';
-      title = 'Perdiste la partida';
-      subtitle = `El rival se llevó la ronda. +${glory.gainedP} gloria (acum. ${formatTrophy(newPlayerTrophy)}).`;
+      emoji = '↩';
+      title = isEn ? 'You stay on this battle' : 'Perdiste la batalla. Vuelve a intentar.';
+      subtitle = isEn
+        ? `The rival keeps the same cards, in the same order. Change yours and try this battle again. +${glory.gainedP} glory (total ${formatTrophy(newPlayerTrophy)}).`
+        : `El rival conserva las mismas cartas, en el mismo orden. Cambia las tuyas y repite esta batalla. +${glory.gainedP} gloria (acum. ${formatTrophy(newPlayerTrophy)}).`;
     }
 
-    let seriesNote = '';
-    if (seriesOver) {
-      if (seriesWinsP >= SERIES_PARTIDA_WINS_TO_CLINCH) {
-        seriesNote = `Serie final: ${seriesWinsP} victorias, ${seriesWinsR} derrotas. ¡Ganaste la serie (${SERIES_PARTIDA_WINS_TO_CLINCH} victorias de partida)!`;
-      } else {
-        seriesNote = `Serie final: ${seriesWinsP} victorias, ${seriesWinsR} derrotas. El rival gana la serie (${SERIES_PARTIDA_LOSSES_TO_ELIMINATE} derrotas de partida).`;
-      }
-    } else {
-      seriesNote = `Serie: ${seriesWinsP}/${SERIES_PARTIDA_WINS_TO_CLINCH} victorias · ${seriesWinsR}/${SERIES_PARTIDA_LOSSES_TO_ELIMINATE} derrotas máx. · partida ${gamesInSeries}. Próx. 💰 tú: ${ensured.coinsForPlayer} · rival: ${ensured.coinsForRival}`;
-    }
+    const matchNumber = gamesInSeries + (stayed ? 1 : 0);
+    const seriesNote = seriesOver
+      ? isEn
+        ? `Series complete: ${seriesWinsP} wins. You won the series (${SERIES_PARTIDA_WINS_TO_CLINCH} match wins)!`
+        : `Serie final: ${seriesWinsP} victorias. ¡Ganaste la serie (${SERIES_PARTIDA_WINS_TO_CLINCH} victorias de partida)!`
+      : isEn
+        ? `Series: ${seriesWinsP}/${SERIES_PARTIDA_WINS_TO_CLINCH} wins · match ${matchNumber}. Next coins: you ${ensured.coinsForPlayer} · rival ${ensured.coinsForRival}`
+        : `Serie: ${seriesWinsP}/${SERIES_PARTIDA_WINS_TO_CLINCH} victorias · partida ${matchNumber}. Próx. 💰 tú: ${ensured.coinsForPlayer} · rival: ${ensured.coinsForRival}`;
 
     const survivorsP = snap.playerDeck.filter((c) => c.alive).length;
     const totalDmgDealt = snap.rivalDeck.reduce((s, c) => s + (c.hp - c.currentHp), 0);
@@ -1107,7 +1162,20 @@ export class GameStateService {
       subtitle,
       seriesNote,
       statsRows: [
-        { label: 'Partida (esta)', value: isDraw ? 'Empate' : isWin ? 'Ganada' : 'Perdida' },
+        {
+          label: isEn ? 'This match' : 'Partida (esta)',
+          value: isDraw
+            ? isEn
+              ? 'Draw'
+              : 'Empate'
+            : isWin
+              ? isEn
+                ? 'Won'
+                : 'Ganada'
+              : isEn
+                ? 'No advance'
+                : 'Sin avance',
+        },
         { label: 'Gloria + (tú)', value: `+${glory.gainedP}` },
         { label: 'Gloria total', value: formatTrophy(newPlayerTrophy) },
         { label: 'Cartas vivas', value: `${survivorsP} / ${snap.playerDeck.length}` },
@@ -1121,8 +1189,10 @@ export class GameStateService {
     this.setGame((g) => {
       g.gamesInSeries = gamesInSeries;
       g.seriesWinsP = seriesWinsP;
-      g.seriesWinsR = seriesWinsR;
-      g.seriesPartidaOutcomes = [...g.seriesPartidaOutcomes, winner];
+      if (!stayed) {
+        g.seriesPartidaOutcomes = [...g.seriesPartidaOutcomes, winner];
+        g.lockedRivalDeck = [];
+      }
       g.coinsForPlayer = ensured.coinsForPlayer;
       g.coinsForRival = ensured.coinsForRival;
       g.playerTrophy = newPlayerTrophy;

@@ -5,6 +5,7 @@ import {
   ElementRef,
   OnDestroy,
   computed,
+  effect,
   inject,
   input,
   output,
@@ -16,9 +17,21 @@ import {
   cardsArtImageSrc,
   cardsBorderImageSrc,
 } from '../../../core/constants/cards-art.constants';
+import {
+  HP_BAR_ASSETS,
+  HP_BAR_METRICS,
+  hpBarFillAssetForPct,
+} from '../../../core/constants/cards-ui.constants';
 import type { BattleCard } from '../../../core/models/battle-card.model';
 import type { Card } from '../../../core/models/card.model';
 import { CardStatPopoverCoordinator } from './card-stat-popover.coordinator';
+
+interface HitFloat {
+  id: number;
+  kind: 'damage' | 'heal';
+  dmg: number;
+  label: string;
+}
 
 @Component({
   selector: 'app-card',
@@ -54,6 +67,17 @@ export class CardComponent implements OnDestroy {
   isTakingHit = input(false);
   damagePopup = input<{ dmg: number; label: string } | null>(null);
   healPopup = input<number | null>(null);
+  /** Cuánto permanece el número. La batalla no espera este tiempo. */
+  popupHoldMs = input(1000);
+  /** Identifica el golpe. No cambia cuando el estado se clona entre asaltos. */
+  popupSerial = input(0);
+  /** Batalla en pausa: congela animaciones CSS y el reloj de los flotantes de daño. */
+  animationsPaused = input(false);
+
+  protected readonly hitFloats = signal<HitFloat[]>([]);
+  private floatSeq = 0;
+  private readonly floatTimers: number[] = [];
+  private seenSerial = 0;
 
   cardClick = output<Card | BattleCard>();
 
@@ -69,6 +93,24 @@ export class CardComponent implements OnDestroy {
     this.popoverStyle.set(this.hiddenPopoverStyle());
     this.popoverCoordinator.release(this.dismissPopover);
   };
+
+  constructor() {
+    effect(() => {
+      const serial = this.popupSerial();
+      const hold = this.popupHoldMs();
+      const pop = this.damagePopup();
+      const heal = this.healPopup();
+      if (serial === this.seenSerial) return;
+      if ((!pop || pop.dmg <= 0) && !(heal != null && heal > 0)) return;
+      this.seenSerial = serial;
+      if (pop && pop.dmg > 0) {
+        this.spawnFloat({ kind: 'damage', dmg: pop.dmg, label: pop.label }, hold);
+      }
+      if (heal != null && heal > 0) {
+        this.spawnFloat({ kind: 'heal', dmg: heal, label: '' }, hold);
+      }
+    }, { allowSignalWrites: true });
+  }
 
   private outsideClickHandler: ((e: MouseEvent) => void) | null = null;
   private escapeKeyHandler: ((e: KeyboardEvent) => void) | null = null;
@@ -110,6 +152,32 @@ export class CardComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.dismissPopover();
+    for (const timer of this.floatTimers) clearTimeout(timer);
+  }
+
+  private spawnFloat(hit: Omit<HitFloat, 'id'>, holdMs: number): void {
+    const id = ++this.floatSeq;
+    this.hitFloats.update((list) => [...list, { ...hit, id }]);
+    this.scheduleFloatRemoval(id, Math.max(0, holdMs));
+  }
+
+  /** Mismo criterio que `clearHitPopupsWhenDue`: el tiempo no corre mientras `animationsPaused`. */
+  private scheduleFloatRemoval(id: number, holdMs: number): void {
+    let remaining = holdMs;
+    const tick = (): void => {
+      if (!this.hitFloats().some((f) => f.id === id)) return;
+      if (this.animationsPaused()) {
+        this.floatTimers.push(window.setTimeout(tick, 80));
+        return;
+      }
+      remaining -= 40;
+      if (remaining <= 0) {
+        this.hitFloats.update((list) => list.filter((item) => item.id !== id));
+        return;
+      }
+      this.floatTimers.push(window.setTimeout(tick, 40));
+    };
+    this.floatTimers.push(window.setTimeout(tick, 40));
   }
 
   protected readonly cardArtSrc = computed(() =>
@@ -168,8 +236,15 @@ export class CardComponent implements OnDestroy {
   protected hpFillStyle(): string {
     const pct = this.hpPct();
     if (pct > 60) return 'linear-gradient(180deg, #4ade80, #16a34a)';
-    if (pct > 30) return 'linear-gradient(180deg, #facc15, #d97706)';
+    if (pct >= 30) return 'linear-gradient(180deg, #facc15, #d97706)';
     return 'linear-gradient(180deg, #f87171, #b91c1c)';
+  }
+
+  protected readonly hpBarAssets = HP_BAR_ASSETS;
+  protected readonly hpBarMetrics = HP_BAR_METRICS;
+
+  protected hpBarFillSrc(): string {
+    return hpBarFillAssetForPct(this.hpPct());
   }
 
   protected classNames = computed(() => {

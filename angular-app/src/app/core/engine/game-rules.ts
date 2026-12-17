@@ -44,15 +44,10 @@ export const MIN_DECK = 1;
 
 /** Victorias de **partida** (duelo completo) que el jugador necesita para ganar la serie. */
 export const SERIES_PARTIDA_WINS_TO_CLINCH = 10;
-/**
- * Derrotas de **partida** del jugador (victorias de partida del rival) que eliminan al jugador de la serie.
- * Los empates de partida no incrementan este contador.
- */
-export const SERIES_PARTIDA_LOSSES_TO_ELIMINATE = 3;
 
 /**
- * Huecos de mazo en selección: **3** en las partidas 1–2; +1 cada **2** partidas de serie
- * (gane o pierdas); tope **6**. Misma regla para el rival (`pickRivalDeckBase` / simulación).
+ * Huecos de mazo en selección: **3** en las partidas 1–2; +1 cada **2** partidas avanzadas; tope **6**.
+ * Una derrota o un empate no avanzan el número de partida. Misma regla de huecos para el rival.
  */
 export function maxSelectableSlotsForPartida(partidaNumber: number): number {
   const p = Math.max(1, Math.floor(partidaNumber));
@@ -303,11 +298,8 @@ export function pickRivalDeckBase(
 export function awardGloryAfterPartida(input: {
   winner: BattleWinner;
   seriesWinsP: number;
-  seriesWinsR: number;
 }): { gainedP: number; gainedR: number } {
-  const seriesOver =
-    input.seriesWinsP >= SERIES_PARTIDA_WINS_TO_CLINCH ||
-    input.seriesWinsR >= SERIES_PARTIDA_LOSSES_TO_ELIMINATE;
+  const seriesOver = input.seriesWinsP >= SERIES_PARTIDA_WINS_TO_CLINCH;
   let p = GLORY_PARTICIPATE;
   let r = GLORY_PARTICIPATE;
   if (input.winner === 'player') {
@@ -320,9 +312,6 @@ export function awardGloryAfterPartida(input: {
     p += GLORY_DRAW;
     r += GLORY_DRAW;
   }
-  if (seriesOver) {
-    if (input.seriesWinsP >= SERIES_PARTIDA_WINS_TO_CLINCH) p += GLORY_SERIES_BONUS;
-    if (input.seriesWinsR >= SERIES_PARTIDA_LOSSES_TO_ELIMINATE) r += GLORY_SERIES_BONUS;
-  }
+  if (seriesOver) p += GLORY_SERIES_BONUS;
   return { gainedP: p, gainedR: r };
 }

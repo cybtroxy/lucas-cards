@@ -81,6 +81,115 @@
   outline-offset: 2px;
 }
 
+/* Barra de PV con assets `public/cards_ui` (batalla). */
+.hp-bar-ui {
+  position: relative;
+  width: 100%;
+}
+
+.hp-bar-ui__track {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: clamp(26px, 9.5cqi, 40px);
+}
+
+.hp-bar-ui__rail {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  position: relative;
+}
+
+.hp-bar-ui__value {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  transform: translateY(-50%);
+  z-index: 3;
+  text-align: center;
+  font-weight: 800;
+  font-size: clamp(10px, 3.4cqi, 14px);
+  line-height: 1;
+  color: #fff;
+  letter-spacing: 0.02em;
+  text-shadow:
+    0 1px 0 #000,
+    0 0 3px #000,
+    0 2px 4px rgba(0, 0, 0, 0.95);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hp-bar-ui__icon,
+.hp-bar-ui__cap {
+  flex: 0 0 auto;
+  height: 100%;
+  width: auto;
+  display: block;
+  object-fit: fill;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.hp-bar-ui__mid {
+  flex: 1 1 auto;
+  min-width: 0;
+  position: relative;
+  height: 100%;
+  z-index: 1;
+  image-rendering: pixelated;
+}
+
+.hp-bar-ui__rail .hp-bar-ui__cap {
+  position: relative;
+  z-index: 2;
+}
+
+.hp-bar-ui__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left center;
+  pointer-events: none;
+}
+
+.hp-bar-ui__fill-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  max-width: 100%;
+  overflow: hidden;
+  transition: width 300ms ease-out;
+}
+
+.hp-bar-ui__fill {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left center;
+  pointer-events: none;
+}
+
+.card.roster .stats.stats--hp-ui,
+.card.duel .stats.stats--hp-ui {
+  justify-content: center;
+  padding: 0 2px 1px;
+  background: transparent;
+}
+
+.card.roster .stats.stats--hp-ui .stat.hp,
+.card.duel .stats.stats--hp-ui .stat.hp {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
 .hp-fraction {
   position: relative;
   display: inline-flex;

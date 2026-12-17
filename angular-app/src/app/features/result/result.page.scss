@@ -70,14 +70,20 @@
 
 .result-combat-log-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: var(--lucas-stage-gutter);
+  width: var(--lucas-stage-width);
   z-index: 200;
   background: rgba(5, 8, 20, 0.7);
 }
 
 .result-combat-log-dialog {
   position: fixed;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: var(--lucas-stage-gutter);
+  width: var(--lucas-stage-width);
   z-index: 201;
   display: flex;
   align-items: center;

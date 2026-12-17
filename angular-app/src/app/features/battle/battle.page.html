@@ -1,4 +1,8 @@
-<section id="screen-battle" class="screen battle-screen">
+<section
+  id="screen-battle"
+  class="screen battle-screen"
+  [class.is-paused]="game().paused"
+>
   <div class="bg-landscape"></div>
 
   <div class="battle-column">
@@ -24,8 +28,11 @@
                 [isDead]="isDead(slot.card)"
                 [isAttacking]="slot.active && game().battleUi.playerAttacking"
                 [isTakingHit]="slot.active && game().battleUi.playerTakingHit"
-                [damagePopup]="slot.active && game().battleUi.playerTakingHit ? game().battleUi.playerDamagePopup : null"
-                [healPopup]="slot.active && game().battleUi.playerTakingHit ? game().battleUi.playerHealPopup : null"
+                [damagePopup]="slot.card.uid === game().battleUi.playerPopupUid ? game().battleUi.playerDamagePopup : null"
+                [healPopup]="slot.card.uid === game().battleUi.playerPopupUid ? game().battleUi.playerHealPopup : null"
+                [popupHoldMs]="popupHoldMs()"
+                [popupSerial]="game().battleUi.hitPopupSerial"
+                [animationsPaused]="game().paused"
               />
             </div>
           }
@@ -54,8 +61,11 @@
                 [isDead]="isDead(slot.card)"
                 [isAttacking]="slot.active && game().battleUi.rivalAttacking"
                 [isTakingHit]="slot.active && game().battleUi.rivalTakingHit"
-                [damagePopup]="slot.active && game().battleUi.rivalTakingHit ? game().battleUi.rivalDamagePopup : null"
-                [healPopup]="slot.active && game().battleUi.rivalTakingHit ? game().battleUi.rivalHealPopup : null"
+                [damagePopup]="slot.card.uid === game().battleUi.rivalPopupUid ? game().battleUi.rivalDamagePopup : null"
+                [healPopup]="slot.card.uid === game().battleUi.rivalPopupUid ? game().battleUi.rivalHealPopup : null"
+                [popupHoldMs]="popupHoldMs()"
+                [popupSerial]="game().battleUi.hitPopupSerial"
+                [animationsPaused]="game().paused"
               />
             </div>
           }

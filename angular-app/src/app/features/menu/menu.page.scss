@@ -13,6 +13,10 @@
 
 #screen-menu .modal-backdrop {
   position: fixed;
+  top: 0;
+  bottom: 0;
+  left: var(--lucas-stage-gutter);
+  width: var(--lucas-stage-width);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }

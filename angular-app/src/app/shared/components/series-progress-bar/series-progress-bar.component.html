@@ -15,19 +15,7 @@
           <div class="series-progress__bar-fill" [style.width.%]="winsFillPercent()"></div>
         </div>
       </div>
-      <div class="series-progress__endcap">
-        <span class="series-progress__tick" aria-hidden="true">10</span>
-        <div class="series-progress__strikes" aria-hidden="true">
-          @for (i of strikeIndices; track i) {
-            <span
-              class="series-progress__strike-chip"
-              [class.series-progress__strike-chip--on]="strikeLit(i)"
-            >
-              <span class="series-progress__strike">×</span>
-            </span>
-          }
-        </div>
-      </div>
+      <span class="series-progress__tick" aria-hidden="true">10</span>
     </div>
   </div>
 </div>

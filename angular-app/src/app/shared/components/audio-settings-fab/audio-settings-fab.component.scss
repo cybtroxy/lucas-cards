@@ -1,6 +1,6 @@
 .audio-fab-wrap {
   position: fixed;
-  left: 50%;
+  left: var(--lucas-stage-center-x);
   top: calc(0.65rem + env(safe-area-inset-top, 0px));
   transform: translateX(-50%);
   z-index: 120;
@@ -28,11 +28,11 @@
 .audio-fab-wrap--select-tools .audio-fab-panel {
   position: fixed;
   top: auto;
-  left: 50%;
+  left: var(--lucas-stage-center-x);
   right: auto;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
-  width: min(18rem, calc(100vw - 1.5rem));
-  max-width: calc(100vw - 1.5rem);
+  width: min(18rem, calc(var(--lucas-stage-width) - 1.5rem));
+  max-width: calc(var(--lucas-stage-width) - 1.5rem);
   transform: translateX(-50%) scale(0.94);
   transform-origin: bottom center;
   z-index: 200;
@@ -49,12 +49,14 @@
 .audio-fab-wrap--battle-dock .audio-fab-panel {
   position: fixed;
   top: auto;
-  left: max(12px, env(safe-area-inset-left, 0px));
+  left: calc(var(--lucas-stage-gutter) + max(12px, env(safe-area-inset-left, 0px)));
   right: auto;
   bottom: calc(env(safe-area-inset-bottom, 0px) + 4.75rem);
   width: min(
     18rem,
-    calc(100vw - max(24px, env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px)))
+    calc(
+      var(--lucas-stage-width) - max(24px, env(safe-area-inset-left, 0px) + env(safe-area-inset-right, 0px))
+    )
   );
   box-sizing: border-box;
   transform: scale(0.94);
@@ -72,7 +74,10 @@
 
 .audio-fab-backdrop {
   position: fixed;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: var(--lucas-stage-gutter);
+  width: var(--lucas-stage-width);
   z-index: 118;
   background: rgba(0, 0, 0, 0.25);
   pointer-events: auto;
@@ -119,7 +124,7 @@
   visibility: hidden;
   transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s;
   z-index: 119;
-  min-width: min(18rem, calc(100vw - 2rem));
+  min-width: min(18rem, calc(var(--lucas-stage-width) - 2rem));
   padding: 0.75rem 0.85rem 0.9rem;
   border-radius: 0.65rem;
   border: 1px solid rgba(255, 255, 255, 0.2);

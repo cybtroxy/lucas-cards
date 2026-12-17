@@ -52,7 +52,13 @@
 
       <div class="menu-actions result-actions">
         @if (!r.seriesOver) {
-          <button type="button" class="btn-primary" id="btn-next-match" (click)="nextMatch()">Siguiente partida</button>
+          <button type="button" class="btn-primary" id="btn-next-match" (click)="nextMatch()">
+            {{
+              r.winner !== 'player'
+                ? (i18n.isEn() ? 'Try again' : 'Reintentar')
+                : (i18n.isEn() ? 'Next match' : 'Siguiente partida')
+            }}
+          </button>
         }
         @if (r.seriesOver) {
           <button type="button" class="btn-primary" id="btn-new-series" (click)="newSeries()">Nueva serie</button>
