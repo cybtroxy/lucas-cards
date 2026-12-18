@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <link rel="stylesheet" href="TemplateData/style.css">
+  </head>
+  <body>
+    <div id="unity-container">
+      <div id="unity-fullscreen-container">
+        <canvas id="unity-canvas" width="1080" height="1920" tabindex="-1"></canvas>
+        <div id="unity-loading-container">
+          <div id="unity-loading-bar">
+            <div id="unity-progress-bar-empty">
+              <div id="unity-progress-bar-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="unity-warning"></div>
+    </div>
+    <script>
+      var canvas = document.querySelector("#unity-canvas");
+      var frame = document.querySelector("#unity-fullscreen-container");
+
+      function fitPortrait() {
+        var box = document.getElementById("unity-container");
+        var pad = window.getComputedStyle(box);
+        var vw = Math.max(1, window.innerWidth - (parseFloat(pad.paddingLeft) || 0) - (parseFloat(pad.paddingRight) || 0));
+        var vh = Math.max(1, window.innerHeight - (parseFloat(pad.paddingTop) || 0) - (parseFloat(pad.paddingBottom) || 0));
+        var width = vw;
+        var height = Math.round(vw * 16 / 9);
+        if (height > vh) {
+          height = vh;
+          width = Math.round(vh * 9 / 16);
+        }
+        frame.style.width = width + "px";
+        frame.style.height = height + "px";
+      }
+
+      fitPortrait();
+      window.addEventListener("resize", fitPortrait);
+      window.addEventListener("orientationchange", fitPortrait);
+
+      function unityShowBanner(msg, type) {
+        var warningBanner = document.querySelector("#unity-warning");
+        function updateBannerVisibility() {
+          warningBanner.style.display = warningBanner.children.length ? "block" : "none";
+        }
+        var div = document.createElement("div");
+        div.innerHTML = msg;
+        warningBanner.appendChild(div);
+        if (type == "error") div.style.background = "#7f1d1d";
+        else {
+          div.style.background = "#3d2608";
+          setTimeout(function () {
+            warningBanner.removeChild(div);
+            updateBannerVisibility();
+          }, 5000);
+        }
+        div.style.padding = "10px";
+        updateBannerVisibility();
+      }
+
+      var buildUrl = "Build";
+      var config = {
+        arguments: [],
+        dataUrl: buildUrl + "/{{{ DATA_FILENAME }}}",
+        frameworkUrl: buildUrl + "/{{{ FRAMEWORK_FILENAME }}}",
+        codeUrl: buildUrl + "/{{{ CODE_FILENAME }}}",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "{{{ COMPANY_NAME }}}",
+        productName: "{{{ PRODUCT_NAME }}}",
+        productVersion: "{{{ PRODUCT_VERSION }}}",
+        showBanner: unityShowBanner
+      };
+
+      var script = document.createElement("script");
+      script.src = buildUrl + "/{{{ LOADER_FILENAME }}}";
+      script.onload = function () {
+        var loadingContainer = document.querySelector("#unity-loading-container");
+        var progressBarFull = document.querySelector("#unity-progress-bar-full");
+        createUnityInstance(canvas, config, function (progress) {
+          if (progress < 1) {
+            loadingContainer.style.display = "block";
+            progressBarFull.style.width = (100 * progress) + "%";
+          } else {
+            loadingContainer.style.display = "none";
+          }
+        }).catch(function (message) {
+          alert(message);
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
