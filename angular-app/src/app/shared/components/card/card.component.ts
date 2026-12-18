@@ -18,6 +18,8 @@ import {
   cardsBorderImageSrc,
 } from '../../../core/constants/cards-art.constants';
 import {
+  ATK_BAR_ASSETS,
+  ATK_BAR_METRICS,
   HP_BAR_ASSETS,
   HP_BAR_METRICS,
   hpBarFillAssetForPct,
@@ -242,6 +244,8 @@ export class CardComponent implements OnDestroy {
 
   protected readonly hpBarAssets = HP_BAR_ASSETS;
   protected readonly hpBarMetrics = HP_BAR_METRICS;
+  protected readonly atkBarAssets = ATK_BAR_ASSETS;
+  protected readonly atkBarMetrics = ATK_BAR_METRICS;
 
   protected hpBarFillSrc(): string {
     return hpBarFillAssetForPct(this.hpPct());
@@ -259,6 +263,7 @@ export class CardComponent implements OnDestroy {
     if (this.isVanishing()) bits.push('vanishing');
     if (this.isAttacking()) bits.push('attacking');
     if (this.isTakingHit()) bits.push('taking-hit');
+    if (this.hpFraction()) bits.push('card--cards-ui');
     return bits.join(' ');
   });
 

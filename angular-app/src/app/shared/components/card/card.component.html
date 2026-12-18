@@ -44,7 +44,41 @@
           <img [src]="statsLupaSrc" alt="" width="32" height="32" draggable="false" />
         </button>
       }
-      <div class="stats" [class.stats--hp-ui]="hpFraction()">
+    </div>
+    @if (hpFraction()) {
+      <div class="atk-bar-ui" [attr.aria-label]="'Ataque ' + card().atk">
+        <div class="atk-bar-ui__track">
+          <img
+            class="atk-bar-ui__icon"
+            [src]="atkBarAssets.icon"
+            alt=""
+            [attr.width]="atkBarMetrics.iconWidth"
+            [attr.height]="atkBarMetrics.height"
+            draggable="false"
+          />
+          <div class="atk-bar-ui__rail">
+            <div class="atk-bar-ui__mid">
+              <div
+                class="atk-bar-ui__bg"
+                [style.background-image]="'url(' + atkBarAssets.bg + ')'"
+                aria-hidden="true"
+              ></div>
+              <span class="atk-bar-ui__sizer" aria-hidden="true">{{ card().atk }}</span>
+              <span class="atk-bar-ui__value">{{ card().atk }}</span>
+            </div>
+            <img
+              class="atk-bar-ui__cap"
+              [src]="atkBarAssets.cap"
+              alt=""
+              [attr.width]="atkBarMetrics.capWidth"
+              [attr.height]="atkBarMetrics.height"
+              draggable="false"
+            />
+          </div>
+        </div>
+      </div>
+    }
+    <div class="stats" [class.stats--cards-ui]="hpFraction()">
         @if (!hpFraction()) {
           <div class="stat atk"><span class="ico">⚔️</span><span class="val-atk">{{ card().atk }}</span></div>
         }
@@ -113,7 +147,6 @@
           }
         </div>
       </div>
-    </div>
     @if (hpBarVisible() && !hpFraction()) {
       <div class="card-hpbar" aria-hidden="true">
         <div

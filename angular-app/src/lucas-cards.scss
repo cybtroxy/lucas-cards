@@ -1007,7 +1007,9 @@ app-card {
   transition-play-state: paused;
 }
 #screen-battle.is-paused .hp-fraction__fill,
-#screen-battle.is-paused .hp-bar-ui__fill-clip {
+#screen-battle.is-paused .hp-bar-ui__fill-clip,
+#screen-battle.is-paused .atk-bar-ui__mid,
+#screen-battle.is-paused .hp-bar-ui__rail {
   transition-play-state: paused;
 }
 

@@ -81,6 +81,153 @@
   outline-offset: 2px;
 }
 
+/* Barras cards_ui: encima del marco, pegadas a los bordes de la carta.
+   El alto en % debe aplicarse a hijos absolutos de .card; si va solo en el track interno,
+   el % no resuelve y el ATK queda al tamaño intrínseco del PNG (~pequeño). */
+.card.card--cards-ui {
+  overflow: visible;
+  /* ~30% del alto de carta ≈ 40px cuando la carta mide ~135px (batalla 180×135). */
+  --cards-ui-bar-height: clamp(28px, 30%, 48px);
+  --cards-ui-bar-font-size: min(17px, max(12px, calc(var(--cards-ui-bar-height) * 0.42)));
+  --cards-ui-atk-bg-tile: calc(var(--cards-ui-bar-height) * 0.1);
+}
+
+.card.card--cards-ui > .atk-bar-ui {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  height: var(--cards-ui-bar-height);
+  max-width: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.card.card--cards-ui > .stats.stats--cards-ui {
+  position: absolute;
+  z-index: 5;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--cards-ui-bar-height);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  justify-content: stretch;
+  align-items: stretch;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.card.card--cards-ui .atk-bar-ui__track,
+.card.card--cards-ui .hp-bar-ui__track {
+  height: 100%;
+}
+
+.card.card--cards-ui .atk-bar-ui__track {
+  overflow: visible;
+}
+
+.card.card--cards-ui .hp-bar-ui {
+  height: 100%;
+}
+
+.card.card--cards-ui .hp-bar-ui__value,
+.card.card--cards-ui .atk-bar-ui__sizer,
+.card.card--cards-ui .atk-bar-ui__value {
+  font-size: var(--cards-ui-bar-font-size);
+}
+
+.atk-bar-ui__track {
+  display: inline-flex;
+  align-items: stretch;
+  width: max-content;
+  max-width: 100%;
+  height: clamp(26px, 9.5cqi, 40px);
+}
+
+.atk-bar-ui__rail {
+  display: inline-flex;
+  align-items: stretch;
+  flex: 0 1 auto;
+  min-width: min-content;
+  max-width: 100%;
+  height: 100%;
+}
+
+.atk-bar-ui__icon,
+.atk-bar-ui__cap {
+  flex: 0 0 auto;
+  height: 100%;
+  width: auto;
+  display: block;
+  object-fit: fill;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+.atk-bar-ui__mid {
+  position: relative;
+  flex: 0 0 auto;
+  align-self: stretch;
+  height: 100%;
+  min-width: 1.6em;
+  padding: 0 0.35em 0 0.25em;
+  box-sizing: border-box;
+  image-rendering: auto;
+}
+
+.atk-bar-ui__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: left center;
+  pointer-events: none;
+}
+
+.card.card--cards-ui .atk-bar-ui__bg {
+  background-size: var(--cards-ui-atk-bg-tile) 100%;
+}
+
+.atk-bar-ui__sizer,
+.atk-bar-ui__value {
+  font-weight: 800;
+  font-size: clamp(10px, 3.2cqi, 14px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.atk-bar-ui__sizer {
+  visibility: hidden;
+  display: block;
+}
+
+.atk-bar-ui__value {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 16%;
+  box-sizing: border-box;
+  color: #fff;
+  text-shadow:
+    0 1px 0 #000,
+    0 0 3px #000,
+    0 2px 4px rgba(0, 0, 0, 0.95);
+}
+
+.card.card--cards-ui .atk-bar-ui__value {
+  padding-top: calc(var(--cards-ui-bar-height) * 0.1);
+}
+
 /* Barra de PV con assets `public/cards_ui` (batalla). */
 .hp-bar-ui {
   position: relative;
@@ -131,7 +278,7 @@
   width: auto;
   display: block;
   object-fit: fill;
-  image-rendering: pixelated;
+  image-rendering: auto;
   pointer-events: none;
 }
 
@@ -141,7 +288,7 @@
   position: relative;
   height: 100%;
   z-index: 1;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 
 .hp-bar-ui__rail .hp-bar-ui__cap {
@@ -177,17 +324,11 @@
   pointer-events: none;
 }
 
-.card.roster .stats.stats--hp-ui,
-.card.duel .stats.stats--hp-ui {
-  justify-content: center;
-  padding: 0 2px 1px;
-  background: transparent;
-}
-
-.card.roster .stats.stats--hp-ui .stat.hp,
-.card.duel .stats.stats--hp-ui .stat.hp {
+.card.card--cards-ui > .stats.stats--cards-ui .stat.hp {
   flex: 1 1 auto;
   width: 100%;
+  min-width: 0;
+  height: 100%;
 }
 
 .hp-fraction {
